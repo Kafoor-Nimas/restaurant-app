@@ -85,7 +85,7 @@ export default function Footer() {
             <ul className="flex flex-col gap-2.5">
               <li>
                 <Link
-                  href="#top"
+                  href="/"
                   className="font-body text-body-sm text-primary-container hover:text-on-primary"
                 >
                   Home
@@ -93,7 +93,7 @@ export default function Footer() {
               </li>
               <li>
                 <Link
-                  href="#popular-menu"
+                  href="/menu"
                   className="font-body text-body-sm text-primary-container hover:text-on-primary"
                 >
                   Digital Menu
@@ -101,7 +101,7 @@ export default function Footer() {
               </li>
               <li>
                 <Link
-                  href="#why-choose-us"
+                  href="/#why-choose-us"
                   className="font-body text-body-sm text-primary-container hover:text-on-primary"
                 >
                   Our Services
@@ -109,7 +109,7 @@ export default function Footer() {
               </li>
               <li>
                 <Link
-                  href="#about-preview"
+                  href="/#about-preview"
                   className="font-body text-body-sm text-primary-container hover:text-on-primary"
                 >
                   About Us
@@ -124,16 +124,16 @@ export default function Footer() {
               Visit &amp; Hours
             </h3>
             <p className="font-body text-body-sm text-primary-container">
-              418 Main Street, Colombo 10
+              418 Mercer Street, Suite 100
               <br />
               hello@savorebistro.com
               <br />
-              (+94) 0778945679
+              (415) 890-4312
             </p>
             <p className="font-body text-body-sm text-primary-container">
               Mon–Thu: 11:30 AM – 10:00 PM
               <br />
-              Fri–Sun: 1:00 PM – 11:00 PM
+              Fri–Sun: 11:00 AM – 11:00 PM
             </p>
           </div>
 

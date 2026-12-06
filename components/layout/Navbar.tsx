@@ -2,18 +2,25 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 
 const NAV_LINKS = [
-  { label: "Home", href: "#top", active: true },
-  { label: "Menu", href: "#popular-menu", active: false },
-  { label: "Services", href: "#why-choose-us", active: false },
-  { label: "About Us", href: "#about-preview", active: false },
+  { label: "Home", href: "/" },
+  { label: "Menu", href: "/menu" },
+  { label: "Services", href: "/#why-choose-us" },
+  { label: "About Us", href: "/#about-preview" },
 ];
 
 export default function Navbar() {
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
-
+  const pathname = usePathname();
   const closeDrawer = () => setIsDrawerOpen(false);
+
+  const isLinkActive = (href: string) => {
+    if (href === "/") return pathname === "/";
+    if (href.startsWith("/#")) return false;
+    return pathname.startsWith(href);
+  };
 
   return (
     <>
@@ -21,14 +28,11 @@ export default function Navbar() {
         <div className="max-w-[1600px] mx-auto px-6 h-full flex items-center justify-between gap-6">
           {/* Logo */}
           <Link
-            href="#top"
+            href="/"
             className="inline-flex items-center gap-2.5 text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm"
           >
             <span className="w-9 h-9 rounded-full bg-primary text-on-primary flex items-center justify-center">
-              <span
-                className="material-symbols-outlined text-title-lg"
-                aria-hidden="true"
-              >
+              <span className="material-symbols-outlined text-title-lg" aria-hidden="true">
                 restaurant
               </span>
             </span>
@@ -38,23 +42,23 @@ export default function Navbar() {
           </Link>
 
           {/* Desktop Navigation */}
-          <nav
-            aria-label="Primary"
-            className="hidden lg:flex items-center gap-8"
-          >
-            {NAV_LINKS.map((link) => (
-              <Link
-                key={link.label}
-                href={link.href}
-                className={
-                  link.active
-                    ? "font-label text-label-lg text-primary border-b-2 border-primary pb-1"
-                    : "font-label text-label-lg text-on-surface-muted hover:text-primary transition-colors duration-state-change"
-                }
-              >
-                {link.label}
-              </Link>
-            ))}
+          <nav aria-label="Primary" className="hidden lg:flex items-center gap-8">
+            {NAV_LINKS.map((link) => {
+              const active = isLinkActive(link.href);
+              return (
+                <Link
+                  key={link.label}
+                  href={link.href}
+                  className={
+                    active
+                      ? "font-label text-label-lg text-primary border-b-2 border-primary pb-1"
+                      : "font-label text-label-lg text-on-surface-muted hover:text-primary transition-colors duration-state-change"
+                  }
+                >
+                  {link.label}
+                </Link>
+              );
+            })}
           </nav>
 
           {/* Desktop Actions */}
@@ -72,7 +76,7 @@ export default function Navbar() {
               Register
             </Link>
             <Link
-              href="#popular-menu"
+              href="#menu-catalog"
               className="inline-flex items-center justify-center px-6 py-3 rounded bg-primary text-on-primary hover:bg-primary-hover transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
             >
               <span className="font-label text-label-lg">Order Now</span>
@@ -87,10 +91,7 @@ export default function Navbar() {
             aria-expanded={isDrawerOpen}
             className="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded bg-surface-card border border-outline-variant text-on-surface hover:bg-surface-muted transition-colors"
           >
-            <span
-              className="material-symbols-outlined text-headline-sm"
-              aria-hidden="true"
-            >
+            <span className="material-symbols-outlined text-headline-sm" aria-hidden="true">
               menu
             </span>
           </button>
@@ -105,15 +106,10 @@ export default function Navbar() {
           aria-modal="true"
           aria-label="Mobile navigation"
         >
-          <div
-            onClick={closeDrawer}
-            className="fixed inset-0 bg-on-surface/40"
-          />
+          <div onClick={closeDrawer} className="fixed inset-0 bg-on-surface/40" />
           <div className="relative ml-auto w-72 max-w-full min-h-screen bg-surface p-6 flex flex-col gap-6 shadow-xl">
             <div className="flex items-center justify-between">
-              <span className="font-display text-headline-sm text-primary">
-                SAVORÉ
-              </span>
+              <span className="font-display text-headline-sm text-primary">SAVORÉ</span>
               <button
                 type="button"
                 onClick={closeDrawer}
@@ -125,24 +121,25 @@ export default function Navbar() {
                 </span>
               </button>
             </div>
-
             <nav className="flex flex-col gap-4">
-              {NAV_LINKS.map((link) => (
-                <Link
-                  key={link.label}
-                  href={link.href}
-                  onClick={closeDrawer}
-                  className={
-                    link.active
-                      ? "font-label text-label-lg text-primary py-1"
-                      : "font-label text-label-lg text-on-surface-muted py-1"
-                  }
-                >
-                  {link.label}
-                </Link>
-              ))}
+              {NAV_LINKS.map((link) => {
+                const active = isLinkActive(link.href);
+                return (
+                  <Link
+                    key={link.label}
+                    href={link.href}
+                    onClick={closeDrawer}
+                    className={
+                      active
+                        ? "font-label text-label-lg text-primary py-1"
+                        : "font-label text-label-lg text-on-surface-muted py-1"
+                    }
+                  >
+                    {link.label}
+                  </Link>
+                );
+              })}
             </nav>
-
             <div className="pt-4 border-t border-outline-variant flex flex-col gap-3">
               <Link
                 href="#login"
@@ -159,7 +156,7 @@ export default function Navbar() {
                 Register
               </Link>
               <Link
-                href="#popular-menu"
+                href="#menu-catalog"
                 onClick={closeDrawer}
                 className="text-center font-label text-label-lg bg-primary text-on-primary py-3 rounded"
               >
