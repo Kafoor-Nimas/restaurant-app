@@ -124,16 +124,16 @@ export default function Footer() {
               Visit &amp; Hours
             </h3>
             <p className="font-body text-body-sm text-primary-container">
-              418 Mercer Street, Suite 100
+              418 Main Street, Colombo 10
               <br />
               hello@savorebistro.com
               <br />
-              (415) 890-4312
+              (+94) 0778945679
             </p>
             <p className="font-body text-body-sm text-primary-container">
               Mon–Thu: 11:30 AM – 10:00 PM
               <br />
-              Fri–Sun: 11:00 AM – 11:00 PM
+              Fri–Sun: 1:00 PM – 11:00 PM
             </p>
           </div>
 

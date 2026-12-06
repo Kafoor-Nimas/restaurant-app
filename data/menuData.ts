@@ -14,6 +14,7 @@ export interface Dish {
   fullDescription: string;
   image: string;
   available: boolean;
+  featured?: boolean;
 }
 
 export interface Feature {
@@ -68,6 +69,7 @@ export const POPULAR_DISHES: Dish[] = [
       "Seared wagyu beef, aged gruyere cheese, caramelized shallots, wild arugula, and house-made black truffle aioli on a toasted butter brioche bun.",
     image: "/truffle-wagyu-burger.jpg",
     available: true,
+    featured: true,
   },
   {
     id: "burrata-prosciutto-pizza",
@@ -105,8 +107,7 @@ export const POPULAR_DISHES: Dish[] = [
       "Savoiardi biscuits steeped in single-origin espresso, whipped mascarpone, and dark cocoa.",
     fullDescription:
       "Delicate ladyfingers soaked in freshly pulled single-origin espresso, layered with velvety mascarpone cream and finished with Valrhona dark cocoa powder.",
-    image:
-      "/espresso-tiramisu.jpg",
+    image: "/espresso-tiramisu.jpg",
     available: true,
   },
 ];
