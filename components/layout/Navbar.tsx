@@ -8,7 +8,7 @@ const NAV_LINKS = [
   { label: "Home", href: "/" },
   { label: "Menu", href: "/menu" },
   { label: "Services", href: "/services" },
-  { label: "About Us", href: "/#about-preview" },
+  { label: "About Us", href: "/about" },
 ];
 
 export default function Navbar() {
@@ -18,7 +18,6 @@ export default function Navbar() {
 
   const isLinkActive = (href: string) => {
     if (href === "/") return pathname === "/";
-    if (href.startsWith("/#")) return false;
     return pathname.startsWith(href);
   };
 
@@ -67,20 +66,20 @@ export default function Navbar() {
 
           <div className="hidden lg:flex items-center gap-4">
             <Link
-              href="#login"
+              href="/login"
               className="font-label text-label-lg text-on-surface hover:text-primary px-3 py-2 transition-colors duration-state-change"
             >
               Login
             </Link>
             <Link
-              href="#register"
+              href="/register"
               className="font-label text-label-lg text-primary border border-primary rounded px-4 py-2 hover:bg-primary hover:text-on-primary transition-colors duration-state-change"
             >
               Register
             </Link>
             <Link
               href="/menu"
-              className="inline-flex items-center justify-center px-6 py-3 rounded bg-primary text-on-primary hover:bg-primary-hover transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
+              className="inline-flex items-center justify-center px-6 py-3 rounded bg-primary text-on-primary hover:bg-primary-hover transition-colors duration-state-change ease-state-change"
             >
               <span className="font-label text-label-lg">Order Now</span>
             </Link>
@@ -91,7 +90,7 @@ export default function Navbar() {
             onClick={() => setIsDrawerOpen(true)}
             aria-label="Open navigation menu"
             aria-expanded={isDrawerOpen}
-            className="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded bg-surface-card border border-outline-variant text-on-surface hover:bg-surface-muted transition-colors"
+            className="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded bg-surface-card border border-outline-variant text-on-surface"
           >
             <span
               className="material-symbols-outlined text-headline-sm"
@@ -152,14 +151,14 @@ export default function Navbar() {
             </nav>
             <div className="pt-4 border-t border-outline-variant flex flex-col gap-3">
               <Link
-                href="#login"
+                href="/login"
                 onClick={closeDrawer}
                 className="text-center font-label text-label-lg text-on-surface py-2.5 rounded border border-outline-variant bg-surface-card"
               >
                 Login
               </Link>
               <Link
-                href="#register"
+                href="/register"
                 onClick={closeDrawer}
                 className="text-center font-label text-label-lg text-primary py-2.5 rounded border border-primary"
               >

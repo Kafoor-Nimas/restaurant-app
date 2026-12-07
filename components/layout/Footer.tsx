@@ -107,7 +107,7 @@ export default function Footer() {
               </li>
               <li>
                 <Link
-                  href="/#about-preview"
+                  href="/about"
                   className="font-body text-body-sm text-primary-container hover:text-on-primary"
                 >
                   About Us
