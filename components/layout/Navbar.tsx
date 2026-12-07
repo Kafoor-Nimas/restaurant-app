@@ -7,7 +7,7 @@ import { usePathname } from "next/navigation";
 const NAV_LINKS = [
   { label: "Home", href: "/" },
   { label: "Menu", href: "/menu" },
-  { label: "Services", href: "/#why-choose-us" },
+  { label: "Services", href: "/services" },
   { label: "About Us", href: "/#about-preview" },
 ];
 
@@ -26,13 +26,15 @@ export default function Navbar() {
     <>
       <header className="sticky top-0 z-40 h-20 bg-surface border-b border-outline-variant">
         <div className="max-w-[1600px] mx-auto px-6 h-full flex items-center justify-between gap-6">
-          {/* Logo */}
           <Link
             href="/"
             className="inline-flex items-center gap-2.5 text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm"
           >
             <span className="w-9 h-9 rounded-full bg-primary text-on-primary flex items-center justify-center">
-              <span className="material-symbols-outlined text-title-lg" aria-hidden="true">
+              <span
+                className="material-symbols-outlined text-title-lg"
+                aria-hidden="true"
+              >
                 restaurant
               </span>
             </span>
@@ -41,8 +43,10 @@ export default function Navbar() {
             </span>
           </Link>
 
-          {/* Desktop Navigation */}
-          <nav aria-label="Primary" className="hidden lg:flex items-center gap-8">
+          <nav
+            aria-label="Primary"
+            className="hidden lg:flex items-center gap-8"
+          >
             {NAV_LINKS.map((link) => {
               const active = isLinkActive(link.href);
               return (
@@ -61,7 +65,6 @@ export default function Navbar() {
             })}
           </nav>
 
-          {/* Desktop Actions */}
           <div className="hidden lg:flex items-center gap-4">
             <Link
               href="#login"
@@ -76,14 +79,13 @@ export default function Navbar() {
               Register
             </Link>
             <Link
-              href="#menu-catalog"
+              href="/menu"
               className="inline-flex items-center justify-center px-6 py-3 rounded bg-primary text-on-primary hover:bg-primary-hover transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
             >
               <span className="font-label text-label-lg">Order Now</span>
             </Link>
           </div>
 
-          {/* Mobile Hamburger */}
           <button
             type="button"
             onClick={() => setIsDrawerOpen(true)}
@@ -91,7 +93,10 @@ export default function Navbar() {
             aria-expanded={isDrawerOpen}
             className="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded bg-surface-card border border-outline-variant text-on-surface hover:bg-surface-muted transition-colors"
           >
-            <span className="material-symbols-outlined text-headline-sm" aria-hidden="true">
+            <span
+              className="material-symbols-outlined text-headline-sm"
+              aria-hidden="true"
+            >
               menu
             </span>
           </button>
@@ -106,10 +111,15 @@ export default function Navbar() {
           aria-modal="true"
           aria-label="Mobile navigation"
         >
-          <div onClick={closeDrawer} className="fixed inset-0 bg-on-surface/40" />
+          <div
+            onClick={closeDrawer}
+            className="fixed inset-0 bg-on-surface/40"
+          />
           <div className="relative ml-auto w-72 max-w-full min-h-screen bg-surface p-6 flex flex-col gap-6 shadow-xl">
             <div className="flex items-center justify-between">
-              <span className="font-display text-headline-sm text-primary">SAVORÉ</span>
+              <span className="font-display text-headline-sm text-primary">
+                SAVORÉ
+              </span>
               <button
                 type="button"
                 onClick={closeDrawer}
@@ -156,7 +166,7 @@ export default function Navbar() {
                 Register
               </Link>
               <Link
-                href="#menu-catalog"
+                href="/menu"
                 onClick={closeDrawer}
                 className="text-center font-label text-label-lg bg-primary text-on-primary py-3 rounded"
               >

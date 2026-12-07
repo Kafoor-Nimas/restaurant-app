@@ -18,7 +18,6 @@ export default function Footer() {
     <footer className="bg-primary text-on-primary border-t border-primary-hover pt-14 pb-8">
       <div className="max-w-[1600px] mx-auto px-6 flex flex-col gap-12">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
-          {/* Brand & Description */}
           <div className="flex flex-col gap-4">
             <div className="inline-flex items-center gap-2.5">
               <span className="w-8 h-8 rounded-full bg-accent text-on-accent flex items-center justify-center">
@@ -77,7 +76,6 @@ export default function Footer() {
             </div>
           </div>
 
-          {/* Quick Links */}
           <div className="flex flex-col gap-3">
             <h3 className="font-title text-title-md text-on-primary">
               Quick Links
@@ -101,7 +99,7 @@ export default function Footer() {
               </li>
               <li>
                 <Link
-                  href="/#why-choose-us"
+                  href="/services"
                   className="font-body text-body-sm text-primary-container hover:text-on-primary"
                 >
                   Our Services
@@ -118,7 +116,6 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* Contact & Opening Hours */}
           <div className="flex flex-col gap-3">
             <h3 className="font-title text-title-md text-on-primary">
               Visit &amp; Hours
@@ -137,7 +134,6 @@ export default function Footer() {
             </p>
           </div>
 
-          {/* Newsletter */}
           <div className="flex flex-col gap-3">
             <h3 className="font-title text-title-md text-on-primary">
               Seasonal Updates
