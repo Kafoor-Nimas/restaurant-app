@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 export default function LoginPage() {
   return (
     <AuthSplitCard
-      imageSrc="https://lh3.googleusercontent.com/aida/ALJJyrCaGomg7HyU-Zfnqh0gtg8ZcfXg2yt8Ffgn5_Xv6bs1V6tHM4CUibaK_s6xYa0q1Ikx31eYvx-9nCypVECbiEP0p0OQPaWcKrO-xJ35u62ZWIoXD00bpySyQ3-xWvAOWjehmqmlhQf7Bm0AR1vWirRLQNYo7lruNZ1rwEKCNp_TuaKsZCAx7tWV8CCbEJqJP3lMMBfYvkDeAMUkvX9XppIof3cSIER9NvfwiCjOp-9isxvvjqhEzOftoxEbabI"
+      imageSrc={"/loginImage.jfif"}
       imageAlt="SAVORÉ signature pan-seared salmon dish"
       eyebrow="SAVORÉ BISTRO"
       panelTitle="Good Food. Great Moments."

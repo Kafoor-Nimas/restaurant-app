@@ -95,7 +95,7 @@ export default function RegisterForm() {
             required
             value={name}
             onChange={(e) => setName(e.target.value)}
-            placeholder="Clara Bennett"
+            placeholder="Nimas Kafoor"
             className="w-full px-3.5 py-2.5 rounded bg-surface border border-outline-variant text-on-surface placeholder:text-on-surface-muted focus:border-primary focus:ring-2 focus:ring-primary/20 font-body text-body-md outline-none"
           />
           {errors.name && (

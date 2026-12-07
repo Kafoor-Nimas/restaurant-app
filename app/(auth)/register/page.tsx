@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 export default function RegisterPage() {
   return (
     <AuthSplitCard
-      imageSrc="https://lh3.googleusercontent.com/aida/ALJJyrC-vFNwhOLxTbFuxS4ahPDlCCE-uBF2X8CW463z8aXeASTv6ZiJVUUtQctL2tQpVGQ-daZxRppTA3SWh3WPMyF-d4bpSMG2R8tBuHB-dYJRZZuU1uVF2rwydNKm8AKvIhkY7K63NwJfp8YRIpuslyBopCgRShTkdZ4n-XCleHkJ06yv8TkG5p-gkEAQ6jLPTVtgqRTIeAKYYbCohsUjnCbsvLC_-huRPVrA8nxk8FaXv9Xbs_X7jo6e883oN8d1ec6G4g"
+      imageSrc={"/registerImage.jfif"}
       imageAlt="Seasonal sourdough, antipasti, and aperitif welcome table at SAVORÉ"
       eyebrow="JOIN SAVORÉ"
       panelTitle="Taste Seasonal Craft"
