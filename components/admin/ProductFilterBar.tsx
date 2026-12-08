@@ -32,7 +32,7 @@ export default function ProductFilterBar({
             onChange={(e) => onSearchChange(e.target.value)}
             aria-label="Search products"
             placeholder="Search products..."
-            className="w-full pl-9 pr-3 py-2 rounded bg-surface border border-outline-variant text-on-surface placeholder:text-on-surface-muted font-body text-body-sm focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none"
+            className="w-full pl-9 pr-3 py-2 rounded-lg bg-surface border border-outline-variant text-on-surface placeholder:text-on-surface-muted font-body text-body-sm focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none"
           />
         </div>
 
@@ -40,7 +40,7 @@ export default function ProductFilterBar({
           value={selectedCategory}
           onChange={(e) => onCategoryChange(e.target.value as "All" | ProductCategory)}
           aria-label="Filter by category"
-          className="px-3.5 py-2 rounded bg-surface border border-outline-variant text-on-surface font-body text-body-sm focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none"
+          className="px-3.5 pr-7 py-2 rounded-lg bg-surface border border-outline-variant text-on-surface font-body text-body-sm focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none"
         >
           {ADMIN_PRODUCT_CATEGORIES.map((category) => (
             <option key={category} value={category}>
