@@ -1,12 +1,15 @@
+import type { Metadata } from "next";
+import AdminShell from "@/components/admin/AdminShell";
+
+export const metadata: Metadata = {
+  title: "SAVORÉ ADMIN — Dashboard Overview",
+  description: "Manage SAVORÉ's live menu catalog, dish availability, and categories.",
+};
+
 export default function AdminLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  return (
-    <div className="min-h-screen flex bg-surface-muted text-on-surface">
-      {/* Add <AdminSidebar /> here when ready */}
-      <main className="flex-1">{children}</main>
-    </div>
-  );
+  return <AdminShell>{children}</AdminShell>;
 }
