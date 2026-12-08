@@ -16,11 +16,7 @@ export default function CategoryModal({
   onClose,
   onSave,
 }: CategoryModalProps) {
-  const [name, setName] = useState("");
-
-  useEffect(() => {
-    setName(editingCategory ? editingCategory.name : "");
-  }, [editingCategory, isOpen]);
+  const [name, setName] = useState(editingCategory ? editingCategory.name : "");
 
   useEffect(() => {
     if (!isOpen) return;
