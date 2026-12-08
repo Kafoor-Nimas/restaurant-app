@@ -72,7 +72,7 @@ export default function AdminTopbar({
           </div>
           <div className="hidden sm:flex flex-col">
             <span className="font-label text-label-lg text-on-surface-card leading-tight">
-              Elena Rossi
+              Nimas Kafoor
             </span>
             <span className="font-body text-body-sm text-on-surface-muted leading-tight">
               Head Manager
