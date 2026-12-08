@@ -27,9 +27,11 @@ export default function CategoriesManager() {
     setIsModalOpen(true);
   };
 
+const setTopbarOverride = topbar?.setTopbarOverride;
+
   useEffect(() => {
-    if (!topbar) return;
-    topbar.setTopbarOverride({
+    if (!setTopbarOverride) return;
+    setTopbarOverride({
       title: "Manage Categories",
       rightAction: (
         <button
@@ -46,9 +48,9 @@ export default function CategoriesManager() {
     });
 
     return () => {
-      topbar.setTopbarOverride({});
+      setTopbarOverride({});
     };
-  }, [topbar, openAddModal]);
+  }, [setTopbarOverride, openAddModal]);
 
   const handleSaveCategory = (name: string) => {
     if (editingCategory) {

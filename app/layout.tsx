@@ -26,14 +26,22 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`scroll-smooth ${inter.variable} ${playfair.variable}`}>
+    <html
+      lang="en"
+      data-scroll-behavior="smooth"
+      suppressHydrationWarning
+      className={`scroll-smooth ${inter.variable} ${playfair.variable}`}
+    >
       <head>
         <link
           href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block"
           rel="stylesheet"
         />
       </head>
-      <body className="min-h-screen bg-surface text-on-surface font-body antialiased flex flex-col">
+      <body
+        suppressHydrationWarning
+        className="min-h-screen bg-surface text-on-surface font-body antialiased flex flex-col"
+      >
         {children}
       </body>
     </html>

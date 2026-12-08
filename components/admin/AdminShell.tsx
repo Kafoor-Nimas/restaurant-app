@@ -2,6 +2,7 @@
 
 import {
   useState,
+  useMemo,
   createContext,
   useContext,
   ReactNode,
@@ -32,6 +33,8 @@ export default function AdminShell({ children }: { children: ReactNode }) {
   const [topbarOverride, setTopbarOverride] = useState<TopbarOverride>({});
   const pathname = usePathname();
 
+  const contextValue = useMemo(() => ({ setTopbarOverride }), []);
+
   const isDashboard = pathname === "/admin";
   const isAddProduct = pathname.startsWith("/admin/products/add");
   const isProductsList = pathname === "/admin/products";
@@ -46,7 +49,7 @@ export default function AdminShell({ children }: { children: ReactNode }) {
         : "Dashboard Overview";
 
   return (
-    <AdminTopbarContext.Provider value={{ setTopbarOverride }}>
+    <AdminTopbarContext.Provider value={contextValue}>
       <div className="min-h-screen bg-surface-muted text-on-surface font-body antialiased flex">
         <AdminSidebar
           isOpen={isSidebarOpen}
@@ -62,7 +65,7 @@ export default function AdminShell({ children }: { children: ReactNode }) {
           />
           <main
             className={`flex-1 p-6 lg:p-8 flex flex-col gap-6 w-full mx-auto ${
-              isAddProduct ? "max-w-[1280px]" : "max-w-[1500px]"
+              isAddProduct ? "max-w-[1280px]" : "max-w-[1450px]"
             }`}
           >
             {children}

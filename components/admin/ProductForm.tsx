@@ -34,7 +34,7 @@ export default function ProductForm() {
         setPrice("22.00");
         setCategory("Burgers");
         setDescription(
-          "Seared wagyu beef, aged gruyere, caramelized shallots, and black truffle aioli on brioche."
+          "Seared wagyu beef, aged gruyere, caramelized shallots, and black truffle aioli on brioche.",
         );
         setIsAvailable(true);
         setImageUrl(SAMPLE_EDIT_IMAGE);
@@ -54,9 +54,11 @@ export default function ProductForm() {
     });
   }, []);
 
+  const setTopbarOverride = topbar?.setTopbarOverride;
+
   useEffect(() => {
-    if (!topbar) return;
-    topbar.setTopbarOverride({
+    if (!setTopbarOverride) return;
+    setTopbarOverride({
       title: isEditMode ? "Update Product" : "Add New Product",
       rightAction: (
         <button
@@ -70,10 +72,9 @@ export default function ProductForm() {
     });
 
     return () => {
-      topbar.setTopbarOverride({});
+      setTopbarOverride({});
     };
-  }, [topbar, isEditMode, toggleEditMode]);
-
+  }, [setTopbarOverride, isEditMode, toggleEditMode]);
   const handleSelectFile = (file: File) => {
     const objectUrl = URL.createObjectURL(file);
     setImageUrl(objectUrl);
@@ -102,7 +103,10 @@ export default function ProductForm() {
           className="rounded-lg bg-success-container text-on-success-container px-5 py-3.5 flex items-center gap-3"
           role="status"
         >
-          <span className="material-symbols-outlined text-title-lg" aria-hidden="true">
+          <span
+            className="material-symbols-outlined text-title-lg"
+            aria-hidden="true"
+          >
             check_circle
           </span>
           <span className="font-body text-body-md">
