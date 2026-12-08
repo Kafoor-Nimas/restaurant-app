@@ -1,30 +1,68 @@
 "use client";
 
-import { useState, ReactNode } from "react";
+import {
+  useState,
+  createContext,
+  useContext,
+  ReactNode,
+  Dispatch,
+  SetStateAction,
+} from "react";
 import { usePathname } from "next/navigation";
 import AdminTopbar from "./AdminTopbar";
 import AdminSidebar from "../layout/AdminSidebar";
 
+interface TopbarOverride {
+  title?: string;
+  rightAction?: ReactNode;
+}
+
+interface AdminTopbarContextValue {
+  setTopbarOverride: Dispatch<SetStateAction<TopbarOverride>>;
+}
+
+const AdminTopbarContext = createContext<AdminTopbarContextValue | null>(null);
+
+export function useAdminTopbar() {
+  return useContext(AdminTopbarContext);
+}
+
 export default function AdminShell({ children }: { children: ReactNode }) {
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
+  const [topbarOverride, setTopbarOverride] = useState<TopbarOverride>({});
   const pathname = usePathname();
 
-  const isProductsPage = pathname.startsWith("/admin/products");
-  const pageTitle = isProductsPage ? "Manage Products" : "Dashboard Overview";
+  const isDashboard = pathname === "/admin";
+  const isAddProduct = pathname.startsWith("/admin/products/add");
+  const isProductsList = pathname === "/admin/products";
+
+  const defaultTitle = isAddProduct
+    ? "Add New Product"
+    : isProductsList
+      ? "Manage Products"
+      : "Dashboard Overview";
 
   return (
-    <div className="min-h-screen bg-surface-muted text-on-surface font-body antialiased flex">
-      <AdminSidebar isOpen={isSidebarOpen} onClose={() => setIsSidebarOpen(false)} />
-      <div className="flex-1 flex flex-col min-w-0">
-        <AdminTopbar
-          title={pageTitle}
-          showSearch={!isProductsPage}
-          onOpenMenu={() => setIsSidebarOpen(true)}
-        />
-        <main className="flex-1 p-6 lg:p-8 flex flex-col gap-6 max-w-[1280px] w-full mx-auto">
-          {children}
-        </main>
+    <AdminTopbarContext.Provider value={{ setTopbarOverride }}>
+      <div className="min-h-screen bg-surface-muted text-on-surface font-body antialiased flex">
+        <AdminSidebar isOpen={isSidebarOpen} onClose={() => setIsSidebarOpen(false)} />
+        <div className="flex-1 flex flex-col min-w-0">
+          <AdminTopbar
+            title={topbarOverride.title ?? defaultTitle}
+            showSearch={isDashboard}
+            showNotifications={!isAddProduct}
+            rightAction={topbarOverride.rightAction}
+            onOpenMenu={() => setIsSidebarOpen(true)}
+          />
+          <main
+            className={`flex-1 p-6 lg:p-8 flex flex-col gap-6 w-full mx-auto ${
+              isAddProduct ? "max-w-[1040px]" : "max-w-[1280px]"
+            }`}
+          >
+            {children}
+          </main>
+        </div>
       </div>
-    </div>
+    </AdminTopbarContext.Provider>
   );
 }

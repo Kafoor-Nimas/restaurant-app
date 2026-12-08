@@ -11,8 +11,8 @@ interface AdminSidebarProps {
 const ADMIN_NAV_ITEMS = [
   { label: "Dashboard", href: "/admin", icon: "dashboard" },
   { label: "Products", href: "/admin/products", icon: "inventory_2" },
-  { label: "Categories", href: "#categories", icon: "category" },
-  { label: "Add Product", href: "/admin/products#add", icon: "add_circle" },
+  { label: "Categories", href: "/admin/categories", icon: "category" },
+  { label: "Add Product", href: "/admin/products/add", icon: "add_circle" },
 ];
 
 export default function AdminSidebar({ isOpen, onClose }: AdminSidebarProps) {
@@ -20,8 +20,10 @@ export default function AdminSidebar({ isOpen, onClose }: AdminSidebarProps) {
 
   const isActive = (href: string) => {
     if (href === "/admin") return pathname === "/admin";
-    if (href.startsWith("#")) return false;
-    return pathname.startsWith(href.split("#")[0]);
+    if (href === "/admin/products") {
+      return pathname === "/admin/products";
+    }
+    return pathname.startsWith(href);
   };
 
   return (
@@ -63,7 +65,6 @@ export default function AdminSidebar({ isOpen, onClose }: AdminSidebarProps) {
           </nav>
         </div>
 
-        {/* Bottom Links */}
         <div className="p-6 border-t border-primary-hover flex flex-col gap-1.5">
           <Link
             href="/"

@@ -1,14 +1,20 @@
 "use client";
 
+import { ReactNode } from "react";
+
 interface AdminTopbarProps {
-  title?: string;
+  title: string;
   showSearch?: boolean;
+  showNotifications?: boolean;
+  rightAction?: ReactNode;
   onOpenMenu: () => void;
 }
 
 export default function AdminTopbar({
-  title = "Dashboard Overview",
-  showSearch = true,
+  title,
+  showSearch = false,
+  showNotifications = true,
+  rightAction,
   onOpenMenu,
 }: AdminTopbarProps) {
   return (
@@ -28,6 +34,8 @@ export default function AdminTopbar({
       </div>
 
       <div className="flex items-center gap-4">
+        {rightAction}
+
         {showSearch && (
           <div className="hidden md:block relative w-64">
             <span
@@ -45,16 +53,18 @@ export default function AdminTopbar({
           </div>
         )}
 
-        <button
-          type="button"
-          aria-label="Notifications"
-          className="relative w-10 h-10 rounded-full bg-surface-muted text-on-surface flex items-center justify-center hover:bg-outline-variant transition-colors"
-        >
-          <span className="material-symbols-outlined text-title-lg" aria-hidden="true">
-            notifications
-          </span>
-          <span className="absolute top-2 right-2.5 w-2 h-2 rounded-full bg-accent" />
-        </button>
+        {showNotifications && (
+          <button
+            type="button"
+            aria-label="Notifications"
+            className="relative w-10 h-10 rounded-full bg-surface-muted text-on-surface flex items-center justify-center hover:bg-outline-variant transition-colors"
+          >
+            <span className="material-symbols-outlined text-title-lg" aria-hidden="true">
+              notifications
+            </span>
+            <span className="absolute top-2 right-2.5 w-2 h-2 rounded-full bg-accent" />
+          </button>
+        )}
 
         <div className="flex items-center gap-2.5 pl-2 border-l border-outline-variant">
           <div className="w-9 h-9 rounded-full bg-primary text-on-primary flex items-center justify-center font-label text-label-lg">
