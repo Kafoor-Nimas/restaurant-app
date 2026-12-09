@@ -1,9 +1,5 @@
-
 import { NextRequest, NextResponse } from "next/server";
 import cloudinary from "@/lib/cloudinary";
-
-// This example must run in the Node.js runtime.
-export const runtime = "nodejs";
 
 export async function POST(request: NextRequest) {
   try {
@@ -16,20 +12,16 @@ export async function POST(request: NextRequest) {
     if (!(file instanceof File)) {
       return NextResponse.json(
         { message: "Image is required" },
-        { status: 400 }
+        { status: 400 },
       );
     }
 
-    const allowedTypes = [
-      "image/jpeg",
-      "image/png",
-      "image/webp",
-    ];
+    const allowedTypes = ["image/jpeg", "image/png", "image/webp"];
 
     if (!allowedTypes.includes(file.type)) {
       return NextResponse.json(
         { message: "Only JPG, PNG and WebP images are allowed" },
-        { status: 400 }
+        { status: 400 },
       );
     }
 
@@ -38,16 +30,16 @@ export async function POST(request: NextRequest) {
     if (file.size > MAX_SIZE) {
       return NextResponse.json(
         { message: "Image must be smaller than 4MB" },
-        { status: 400 }
+        { status: 400 },
       );
     }
 
     const bytes = await file.arrayBuffer();
     const buffer = Buffer.from(bytes);
 
-    const uploadResult = await new Promise<any>(
-      (resolve, reject) => {
-        cloudinary.uploader.upload_stream(
+    const uploadResult = await new Promise<any>((resolve, reject) => {
+      cloudinary.uploader
+        .upload_stream(
           {
             folder: "restaurant-app/products",
             resource_type: "image",
@@ -55,10 +47,10 @@ export async function POST(request: NextRequest) {
           (error, result) => {
             if (error) reject(error);
             else resolve(result);
-          }
-        ).end(buffer);
-      }
-    );
+          },
+        )
+        .end(buffer);
+    });
 
     return NextResponse.json(
       {
@@ -66,15 +58,14 @@ export async function POST(request: NextRequest) {
         imageUrl: uploadResult.secure_url,
         publicId: uploadResult.public_id,
       },
-      { status: 201 }
+      { status: 201 },
     );
-
   } catch (error) {
     console.error("Image upload error:", error);
 
     return NextResponse.json(
       { message: "Image upload failed" },
-      { status: 500 }
+      { status: 500 },
     );
   }
 }
