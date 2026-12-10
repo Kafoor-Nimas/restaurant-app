@@ -1,71 +1,46 @@
-import { NextRequest, NextResponse } from "next/server";
+import { NextResponse } from "next/server";
 import cloudinary from "@/lib/cloudinary";
+import { getSession } from "@/lib/auth";
 
-export async function POST(request: NextRequest) {
+export async function POST(req: Request) {
   try {
-    // TODO: Verify that the current user is an admin.
-    // Do not expose an unauthenticated upload endpoint.
-
-    const formData = await request.formData();
-    const file = formData.get("image");
-
-    if (!(file instanceof File)) {
-      return NextResponse.json(
-        { message: "Image is required" },
-        { status: 400 },
-      );
+    const session = await getSession();
+    if (!session || session.role !== "admin") {
+      return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
     }
 
-    const allowedTypes = ["image/jpeg", "image/png", "image/webp"];
+    const formData = await req.formData();
+    const file = formData.get("file") as File | null;
 
-    if (!allowedTypes.includes(file.type)) {
-      return NextResponse.json(
-        { message: "Only JPG, PNG and WebP images are allowed" },
-        { status: 400 },
-      );
-    }
-
-    const MAX_SIZE = 4 * 1024 * 1024;
-
-    if (file.size > MAX_SIZE) {
-      return NextResponse.json(
-        { message: "Image must be smaller than 4MB" },
-        { status: 400 },
-      );
+    if (!file) {
+      return NextResponse.json({ error: "No image file provided." }, { status: 400 });
     }
 
     const bytes = await file.arrayBuffer();
     const buffer = Buffer.from(bytes);
 
-    const uploadResult = await new Promise<any>((resolve, reject) => {
-      cloudinary.uploader
-        .upload_stream(
+    const uploadResult = await new Promise<{ secure_url: string; public_id: string }>(
+      (resolve, reject) => {
+        const stream = cloudinary.uploader.upload_stream(
           {
-            folder: "restaurant-app/products",
+            folder: "savore-menu",
             resource_type: "image",
           },
           (error, result) => {
-            if (error) reject(error);
-            else resolve(result);
-          },
-        )
-        .end(buffer);
+            if (error || !result) return reject(error);
+            resolve({ secure_url: result.secure_url, public_id: result.public_id });
+          }
+        );
+        stream.end(buffer);
+      }
+    );
+
+    return NextResponse.json({
+      url: uploadResult.secure_url,
+      cloudinaryPublicId: uploadResult.public_id,
     });
-
-    return NextResponse.json(
-      {
-        message: "Image uploaded successfully",
-        imageUrl: uploadResult.secure_url,
-        publicId: uploadResult.public_id,
-      },
-      { status: 201 },
-    );
   } catch (error) {
-    console.error("Image upload error:", error);
-
-    return NextResponse.json(
-      { message: "Image upload failed" },
-      { status: 500 },
-    );
+    console.error("Cloudinary upload error:", error);
+    return NextResponse.json({ error: "Image upload failed." }, { status: 500 });
   }
 }
