@@ -2,6 +2,7 @@
 
 import { useState, FormEvent } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import PasswordInput from "./PasswordInput";
 
 interface RegisterErrors {
@@ -13,6 +14,7 @@ interface RegisterErrors {
 }
 
 export default function RegisterForm() {
+  const router = useRouter();
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -20,9 +22,12 @@ export default function RegisterForm() {
   const [terms, setTerms] = useState(false);
   const [errors, setErrors] = useState<RegisterErrors>({});
   const [status, setStatus] = useState<"idle" | "error" | "success">("idle");
+  const [serverMessage, setServerMessage] = useState("");
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
-  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    setServerMessage("");
 
     const nameOk = name.trim().length >= 2;
     const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim());
@@ -40,10 +45,43 @@ export default function RegisterForm() {
 
     if (!nameOk || !emailOk || !passOk || !confirmOk || !termsOk) {
       setStatus("error");
+      setServerMessage("Please review the highlighted requirements below.");
       return;
     }
 
-    setStatus("success");
+    setIsSubmitting(true);
+    try {
+      const res = await fetch("/api/auth/register", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: name.trim(),
+          email: email.trim(),
+          password,
+        }),
+      });
+
+      const data = await res.json();
+
+      if (!res.ok) {
+        setStatus("error");
+        setServerMessage(data.error || "Unable to create account.");
+        return;
+      }
+
+      setStatus("success");
+      setServerMessage("Account created! Redirecting to login...");
+      setTimeout(() => {
+        router.push("/login");
+      }, 900);
+    } catch {
+      setStatus("error");
+      setServerMessage(
+        "Network error. Please check your connection and try again.",
+      );
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -62,11 +100,15 @@ export default function RegisterForm() {
           className="rounded bg-danger-container text-on-danger-container px-4 py-3 flex items-center gap-2.5"
           role="alert"
         >
-          <span className="material-symbols-outlined text-title-lg shrink-0" aria-hidden="true">
+          <span
+            className="material-symbols-outlined text-title-lg shrink-0"
+            aria-hidden="true"
+          >
             error
           </span>
           <span className="font-body text-body-sm">
-            Please review the highlighted requirements below.
+            {serverMessage ||
+              "Please review the highlighted requirements below."}
           </span>
         </div>
       )}
@@ -76,17 +118,29 @@ export default function RegisterForm() {
           className="rounded bg-success-container text-on-success-container px-4 py-3 flex items-center gap-2.5"
           role="status"
         >
-          <span className="material-symbols-outlined text-title-lg shrink-0" aria-hidden="true">
+          <span
+            className="material-symbols-outlined text-title-lg shrink-0"
+            aria-hidden="true"
+          >
             check_circle
           </span>
-          <span className="font-body text-body-sm">Account created! Welcome to SAVORÉ.</span>
+          <span className="font-body text-body-sm">
+            {serverMessage || "Account created! Welcome to SAVORÉ."}
+          </span>
         </div>
       )}
 
-      <form className="flex flex-col gap-3.5" noValidate onSubmit={handleSubmit}>
+      <form
+        className="flex flex-col gap-3.5"
+        noValidate
+        onSubmit={handleSubmit}
+      >
         {/* Full Name */}
         <div className="flex flex-col gap-1">
-          <label htmlFor="reg-name" className="font-label text-label-lg text-on-surface-card">
+          <label
+            htmlFor="reg-name"
+            className="font-label text-label-lg text-on-surface-card"
+          >
             Full name
           </label>
           <input
@@ -107,7 +161,10 @@ export default function RegisterForm() {
 
         {/* Email Address */}
         <div className="flex flex-col gap-1">
-          <label htmlFor="reg-email" className="font-label text-label-lg text-on-surface-card">
+          <label
+            htmlFor="reg-email"
+            className="font-label text-label-lg text-on-surface-card"
+          >
             Email address
           </label>
           <input
@@ -128,7 +185,10 @@ export default function RegisterForm() {
 
         {/* Password */}
         <div className="flex flex-col gap-1">
-          <label htmlFor="reg-password" className="font-label text-label-lg text-on-surface-card">
+          <label
+            htmlFor="reg-password"
+            className="font-label text-label-lg text-on-surface-card"
+          >
             Password
           </label>
           <PasswordInput
@@ -150,7 +210,10 @@ export default function RegisterForm() {
 
         {/* Confirm Password */}
         <div className="flex flex-col gap-1">
-          <label htmlFor="reg-confirm" className="font-label text-label-lg text-on-surface-card">
+          <label
+            htmlFor="reg-confirm"
+            className="font-label text-label-lg text-on-surface-card"
+          >
             Confirm password
           </label>
           <PasswordInput
@@ -178,7 +241,10 @@ export default function RegisterForm() {
             />
             <span className="font-body text-body-sm text-on-surface-muted">
               I agree to the{" "}
-              <Link href="#terms" className="text-primary font-label hover:underline">
+              <Link
+                href="#terms"
+                className="text-primary font-label hover:underline"
+              >
                 Terms and Conditions
               </Link>{" "}
               and privacy policy.
@@ -194,15 +260,21 @@ export default function RegisterForm() {
         {/* Submit */}
         <button
           type="submit"
-          className="mt-2 w-full inline-flex items-center justify-center px-6 py-3 rounded bg-primary text-on-primary hover:bg-primary-hover transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
+          disabled={isSubmitting}
+          className="mt-2 w-full inline-flex items-center justify-center px-6 py-3 rounded bg-primary text-on-primary hover:bg-primary-hover disabled:opacity-60 disabled:cursor-not-allowed transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
         >
-          <span className="font-label text-label-lg">Create Account</span>
+          <span className="font-label text-label-lg">
+            {isSubmitting ? "Creating Account..." : "Create Account"}
+          </span>
         </button>
       </form>
 
       <p className="font-body text-body-sm text-on-surface-muted text-center pt-2 border-t border-outline-variant">
         Already have an account?
-        <Link href="/login" className="font-label text-label-lg text-primary hover:underline ml-1">
+        <Link
+          href="/login"
+          className="font-label text-label-lg text-primary hover:underline ml-1"
+        >
           Login here
         </Link>
       </p>
