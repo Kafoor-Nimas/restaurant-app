@@ -1,7 +1,8 @@
 "use client";
 
+import { useState } from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 
 interface AdminSidebarProps {
   isOpen: boolean;
@@ -17,6 +18,8 @@ const ADMIN_NAV_ITEMS = [
 
 export default function AdminSidebar({ isOpen, onClose }: AdminSidebarProps) {
   const pathname = usePathname();
+  const router = useRouter();
+  const [isLoggingOut, setIsLoggingOut] = useState(false);
 
   const isActive = (href: string) => {
     if (href === "/admin") return pathname === "/admin";
@@ -26,14 +29,36 @@ export default function AdminSidebar({ isOpen, onClose }: AdminSidebarProps) {
     return pathname.startsWith(href);
   };
 
+  const handleLogout = async () => {
+    if (isLoggingOut) return;
+    setIsLoggingOut(true);
+
+    try {
+      await fetch("/api/auth/logout", { method: "POST" });
+      onClose();
+      router.push("/login");
+      router.refresh();
+    } catch (error) {
+      console.error("Logout failed:", error);
+    } finally {
+      setIsLoggingOut(false);
+    }
+  };
+
   return (
     <>
       {/* Desktop Persistent Sidebar */}
       <aside className="hidden lg:flex lg:w-64 lg:shrink-0 min-h-screen bg-primary text-on-primary flex-col justify-between border-r border-primary-hover">
         <div className="p-6 flex flex-col gap-8">
-          <Link href="/admin" className="inline-flex items-center gap-2.5 text-on-primary">
+          <Link
+            href="/admin"
+            className="inline-flex items-center gap-2.5 text-on-primary"
+          >
             <span className="w-9 h-9 rounded-full bg-accent text-on-accent flex items-center justify-center shrink-0">
-              <span className="material-symbols-outlined text-title-lg" aria-hidden="true">
+              <span
+                className="material-symbols-outlined text-title-lg"
+                aria-hidden="true"
+              >
                 restaurant
               </span>
             </span>
@@ -55,7 +80,10 @@ export default function AdminSidebar({ isOpen, onClose }: AdminSidebarProps) {
                       : "flex items-center gap-3 px-3.5 py-2.5 rounded text-primary-container hover:bg-primary-hover hover:text-on-primary font-label text-label-lg transition-colors"
                   }
                 >
-                  <span className="material-symbols-outlined text-title-lg" aria-hidden="true">
+                  <span
+                    className="material-symbols-outlined text-title-lg"
+                    aria-hidden="true"
+                  >
                     {item.icon}
                   </span>
                   <span>{item.label}</span>
@@ -70,20 +98,28 @@ export default function AdminSidebar({ isOpen, onClose }: AdminSidebarProps) {
             href="/"
             className="flex items-center gap-3 px-3.5 py-2.5 rounded text-primary-container hover:bg-primary-hover hover:text-on-primary font-label text-label-lg transition-colors"
           >
-            <span className="material-symbols-outlined text-title-lg" aria-hidden="true">
+            <span
+              className="material-symbols-outlined text-title-lg"
+              aria-hidden="true"
+            >
               public
             </span>
             <span>Website</span>
           </Link>
-          <Link
-            href="/login"
-            className="flex items-center gap-3 px-3.5 py-2.5 rounded text-primary-container hover:bg-primary-hover hover:text-on-primary font-label text-label-lg transition-colors"
+          <button
+            type="button"
+            onClick={handleLogout}
+            disabled={isLoggingOut}
+            className="w-full text-left flex items-center gap-3 px-3.5 py-2.5 rounded text-primary-container hover:bg-primary-hover hover:text-on-primary disabled:opacity-60 font-label text-label-lg transition-colors cursor-pointer"
           >
-            <span className="material-symbols-outlined text-title-lg" aria-hidden="true">
+            <span
+              className="material-symbols-outlined text-title-lg"
+              aria-hidden="true"
+            >
               logout
             </span>
-            <span>Logout</span>
-          </Link>
+            <span>{isLoggingOut ? "Logging out..." : "Logout"}</span>
+          </button>
         </div>
       </aside>
 
@@ -99,14 +135,19 @@ export default function AdminSidebar({ isOpen, onClose }: AdminSidebarProps) {
           <aside className="relative w-64 max-w-full min-h-screen bg-primary text-on-primary p-6 flex flex-col justify-between shadow-xl">
             <div className="flex flex-col gap-8">
               <div className="flex items-center justify-between">
-                <span className="font-display text-title-lg text-on-primary">SAVORÉ ADMIN</span>
+                <span className="font-display text-title-lg text-on-primary">
+                  SAVORÉ ADMIN
+                </span>
                 <button
                   type="button"
                   onClick={onClose}
                   aria-label="Close sidebar"
                   className="w-9 h-9 rounded bg-primary-hover text-on-primary flex items-center justify-center"
                 >
-                  <span className="material-symbols-outlined" aria-hidden="true">
+                  <span
+                    className="material-symbols-outlined"
+                    aria-hidden="true"
+                  >
                     close
                   </span>
                 </button>
@@ -126,7 +167,10 @@ export default function AdminSidebar({ isOpen, onClose }: AdminSidebarProps) {
                           : "flex items-center gap-3 px-3.5 py-2.5 rounded text-primary-container font-label text-label-lg"
                       }
                     >
-                      <span className="material-symbols-outlined text-title-lg" aria-hidden="true">
+                      <span
+                        className="material-symbols-outlined text-title-lg"
+                        aria-hidden="true"
+                      >
                         {item.icon}
                       </span>
                       <span>{item.label}</span>
@@ -142,21 +186,28 @@ export default function AdminSidebar({ isOpen, onClose }: AdminSidebarProps) {
                 onClick={onClose}
                 className="flex items-center gap-3 px-3.5 py-2.5 rounded text-primary-container font-label text-label-lg"
               >
-                <span className="material-symbols-outlined text-title-lg" aria-hidden="true">
+                <span
+                  className="material-symbols-outlined text-title-lg"
+                  aria-hidden="true"
+                >
                   public
                 </span>
                 <span>Website</span>
               </Link>
-              <Link
-                href="/login"
-                onClick={onClose}
-                className="flex items-center gap-3 px-3.5 py-2.5 rounded text-primary-container font-label text-label-lg"
+              <button
+                type="button"
+                onClick={handleLogout}
+                disabled={isLoggingOut}
+                className="w-full text-left flex items-center gap-3 px-3.5 py-2.5 rounded text-primary-container hover:bg-primary-hover hover:text-on-primary disabled:opacity-60 font-label text-label-lg cursor-pointer"
               >
-                <span className="material-symbols-outlined text-title-lg" aria-hidden="true">
+                <span
+                  className="material-symbols-outlined text-title-lg"
+                  aria-hidden="true"
+                >
                   logout
                 </span>
-                <span>Logout</span>
-              </Link>
+                <span>{isLoggingOut ? "Logging out..." : "Logout"}</span>
+              </button>
             </div>
           </aside>
         </div>
