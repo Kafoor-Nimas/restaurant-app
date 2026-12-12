@@ -1,9 +1,49 @@
-import { ADMIN_METRICS } from "@/data/adminDashboardData";
+interface MetricsGridProps {
+  totalProducts: number;
+  availableProducts: number;
+  soldOutProducts: number;
+  totalCategories: number;
+}
 
-export default function MetricsGrid() {
+export default function MetricsGrid({
+  totalProducts,
+  availableProducts,
+  soldOutProducts,
+  totalCategories,
+}: MetricsGridProps) {
+  const metrics = [
+    {
+      id: "total-products",
+      label: "Total Products",
+      value: totalProducts,
+      description: `${soldOutProducts} currently sold out`,
+      icon: "inventory_2",
+      iconBgClass: "bg-primary-container text-primary",
+      valueColorClass: "text-on-surface-card",
+    },
+    {
+      id: "available-products",
+      label: "Available Dishes",
+      value: availableProducts,
+      description: "Active on customer menu",
+      icon: "check_circle",
+      iconBgClass: "bg-success-container text-on-success-container",
+      valueColorClass: "text-primary",
+    },
+    {
+      id: "total-categories",
+      label: "Menu Categories",
+      value: totalCategories,
+      description: "Organized menu sections",
+      icon: "category",
+      iconBgClass: "bg-accent/20 text-on-surface-card",
+      valueColorClass: "text-on-surface-card",
+    },
+  ];
+
   return (
     <section aria-label="Key Metrics" className="grid grid-cols-1 md:grid-cols-3 gap-6">
-      {ADMIN_METRICS.map((metric) => (
+      {metrics.map((metric) => (
         <article
           key={metric.id}
           className="bg-surface-card text-on-surface-card rounded-lg border border-outline-variant p-6 shadow-sm flex items-start justify-between gap-4"
@@ -13,9 +53,7 @@ export default function MetricsGrid() {
               {metric.label}
             </span>
             <span
-              className={`font-headline text-headline-lg tabular-nums ${
-                metric.valueColorClass ?? "text-on-surface-card"
-              }`}
+              className={`font-headline text-headline-lg tabular-nums ${metric.valueColorClass}`}
             >
               {metric.value}
             </span>

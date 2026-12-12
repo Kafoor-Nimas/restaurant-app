@@ -1,58 +1,69 @@
 "use client";
 
-import { useState, useEffect, useCallback, FormEvent } from "react";
+import { useState, useEffect, FormEvent } from "react";
 import Link from "next/link";
-import { ProductCategory } from "@/data/adminProductsData";
+import { useRouter } from "next/navigation";
 import { useAdminTopbar } from "./AdminShell";
 import ProductDetailsFields from "./ProductDetailsFields";
 import ProductImageUploader from "./ProductImageUploader";
 
-const SAMPLE_EDIT_IMAGE =
-  "https://lh3.googleusercontent.com/aida/ALJJyrCAPKRx62JLOoIQQ13Nz7KM4l8jWqVBIQT7yNBffd7N8aDAVQ1yM4rgX15Lx-Ffygn1iq6NnnQYf_rUjf7fA59NY4LB9NvkzxNT5CW2DhYCqw9cp-hxwcDIzFSU-hbbL7Mwupj0GLFxbP2yems6CUyJIATPiWRCggX1RROIBlrA_unx8i16PnNDZzb_LEV9RsArHAGFpPmKciGsKo2JBaxLSEqR6kRioth4gS2-us1sT29Kr8TgbPKackmT8dk";
+export interface CategoryOption {
+  id: string;
+  name: string;
+}
 
-export default function ProductForm() {
+export interface EditableProductData {
+  id: string;
+  name: string;
+  price: string;
+  categoryId: string;
+  description: string;
+  isAvailable: boolean;
+  isFeatured: boolean;
+  image: string;
+  cloudinaryPublicId: string;
+}
+
+interface ProductFormProps {
+  categories: CategoryOption[];
+  initialProduct?: EditableProductData | null;
+}
+
+export default function ProductForm({
+  categories,
+  initialProduct = null,
+}: ProductFormProps) {
   const topbar = useAdminTopbar();
+  const router = useRouter();
+  const isEditMode = Boolean(initialProduct);
 
-  const [isEditMode, setIsEditMode] = useState(false);
-  const [name, setName] = useState("");
-  const [price, setPrice] = useState("");
-  const [category, setCategory] = useState<ProductCategory>("Burgers");
-  const [description, setDescription] = useState("");
-  const [isAvailable, setIsAvailable] = useState(true);
+  const [name, setName] = useState(initialProduct?.name ?? "");
+  const [price, setPrice] = useState(initialProduct?.price ?? "");
+  const [categoryId, setCategoryId] = useState(
+    initialProduct?.categoryId ?? categories[0]?.id ?? "",
+  );
+  const [description, setDescription] = useState(
+    initialProduct?.description ?? "",
+  );
+  const [isAvailable, setIsAvailable] = useState(
+    initialProduct?.isAvailable ?? true,
+  );
+  const [isFeatured, setIsFeatured] = useState(
+    initialProduct?.isFeatured ?? false,
+  );
 
-  const [imageUrl, setImageUrl] = useState<string | null>(null);
-  const [filename, setFilename] = useState("");
-  const [showUploadProgress, setShowUploadProgress] = useState(false);
-  const [isSaved, setIsSaved] = useState(false);
-
-  const toggleEditMode = useCallback(() => {
-    setIsSaved(false);
-    setIsEditMode((prev) => {
-      const next = !prev;
-      if (next) {
-        setName("Truffle Wagyu Burger");
-        setPrice("22.00");
-        setCategory("Burgers");
-        setDescription(
-          "Seared wagyu beef, aged gruyere, caramelized shallots, and black truffle aioli on brioche.",
-        );
-        setIsAvailable(true);
-        setImageUrl(SAMPLE_EDIT_IMAGE);
-        setFilename("dish_truffle_burger.jpg");
-        setShowUploadProgress(false);
-      } else {
-        setName("");
-        setPrice("");
-        setCategory("Burgers");
-        setDescription("");
-        setIsAvailable(true);
-        setImageUrl(null);
-        setFilename("");
-        setShowUploadProgress(false);
-      }
-      return next;
-    });
-  }, []);
+  const [imageUrl, setImageUrl] = useState<string | null>(
+    initialProduct?.image ?? null,
+  );
+  const [cloudinaryPublicId, setCloudinaryPublicId] = useState(
+    initialProduct?.cloudinaryPublicId ?? "",
+  );
+  const [filename, setFilename] = useState(
+    initialProduct ? "Current dish image" : "",
+  );
+  const [isUploading, setIsUploading] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [errorMessage, setErrorMessage] = useState("");
 
   const setTopbarOverride = topbar?.setTopbarOverride;
 
@@ -60,60 +71,116 @@ export default function ProductForm() {
     if (!setTopbarOverride) return;
     setTopbarOverride({
       title: isEditMode ? "Update Product" : "Add New Product",
-      rightAction: (
-        <button
-          type="button"
-          onClick={toggleEditMode}
-          className="px-3.5 py-2 rounded border border-outline-variant bg-surface text-on-surface font-label text-label-md hover:border-primary transition-colors"
-        >
-          {isEditMode ? "Switch to Add Mode" : "Preview Edit Mode"}
-        </button>
-      ),
     });
 
     return () => {
       setTopbarOverride({});
     };
-  }, [setTopbarOverride, isEditMode, toggleEditMode]);
-  const handleSelectFile = (file: File) => {
-    const objectUrl = URL.createObjectURL(file);
-    setImageUrl(objectUrl);
+  }, [setTopbarOverride, isEditMode]);
+
+  const handleSelectFile = async (file: File) => {
+    setErrorMessage("");
+    setIsUploading(true);
     setFilename(file.name);
-    setShowUploadProgress(true);
+
+    try {
+      const formData = new FormData();
+      formData.append("file", file);
+
+      const res = await fetch("/api/upload", {
+        method: "POST",
+        body: formData,
+      });
+
+      const data = await res.json();
+      if (!res.ok) {
+        setErrorMessage(data.error || "Image upload failed.");
+        setFilename("");
+        return;
+      }
+
+      setImageUrl(data.url);
+      setCloudinaryPublicId(data.cloudinaryPublicId);
+    } catch {
+      setErrorMessage("Network error while uploading image.");
+      setFilename("");
+    } finally {
+      setIsUploading(false);
+    }
   };
 
   const handleRemoveImage = () => {
-    if (imageUrl?.startsWith("blob:")) {
-      URL.revokeObjectURL(imageUrl);
-    }
     setImageUrl(null);
+    setCloudinaryPublicId("");
     setFilename("");
-    setShowUploadProgress(false);
   };
 
-  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    setIsSaved(true);
+    if (isSubmitting || isUploading) return;
+    setErrorMessage("");
+
+    if (!name.trim() || !price || !categoryId || !description.trim()) {
+      setErrorMessage("Please fill in all required dish details.");
+      return;
+    }
+
+    if (!imageUrl || !cloudinaryPublicId) {
+      setErrorMessage("Please upload a dish image before saving.");
+      return;
+    }
+
+    setIsSubmitting(true);
+    try {
+      const endpoint = initialProduct
+        ? `/api/products/${initialProduct.id}`
+        : "/api/products";
+      const method = initialProduct ? "PATCH" : "POST";
+
+      const res = await fetch(endpoint, {
+        method,
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: name.trim(),
+          price: Number(price),
+          category: categoryId,
+          description: description.trim(),
+          isAvailable,
+          isFeatured,
+          image: imageUrl,
+          cloudinaryPublicId,
+        }),
+      });
+
+      const data = await res.json();
+      if (!res.ok) {
+        setErrorMessage(data.error || "Failed to save product.");
+        return;
+      }
+
+      router.refresh();
+      router.push("/admin/products");
+    } catch {
+      setErrorMessage("Network error. Please try again.");
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
     <>
-      {isSaved && (
+      {errorMessage && (
         <div
-          className="rounded-lg bg-success-container text-on-success-container px-5 py-3.5 flex items-center gap-3"
-          role="status"
+          className="rounded-lg bg-danger-container text-on-danger-container px-5 py-3.5 flex items-center gap-3"
+          role="alert"
         >
           <span
             className="material-symbols-outlined text-title-lg"
             aria-hidden="true"
           >
-            check_circle
+            error
           </span>
-          <span className="font-body text-body-md">
-            {isEditMode
-              ? "Product changes saved to SAVORÉ menu catalog."
-              : "New product added to SAVORÉ menu catalog."}
-          </span>
+          <span className="font-body text-body-md">{errorMessage}</span>
         </div>
       )}
 
@@ -126,18 +193,21 @@ export default function ProductForm() {
           onNameChange={setName}
           price={price}
           onPriceChange={setPrice}
-          category={category}
-          onCategoryChange={setCategory}
+          category={categoryId}
+          categories={categories}
+          onCategoryChange={setCategoryId}
           description={description}
           onDescriptionChange={setDescription}
           isAvailable={isAvailable}
           onAvailableChange={setIsAvailable}
+          isFeatured={isFeatured}
+          onFeaturedChange={setIsFeatured}
         />
 
         <ProductImageUploader
           imageUrl={imageUrl}
           filename={filename}
-          showUploadProgress={showUploadProgress}
+          showUploadProgress={isUploading}
           onSelectFile={handleSelectFile}
           onRemoveImage={handleRemoveImage}
         />
@@ -152,9 +222,14 @@ export default function ProductForm() {
           </Link>
           <button
             type="submit"
-            className="px-6 py-2.5 rounded bg-primary text-on-primary font-label text-label-lg hover:bg-primary-hover transition-colors"
+            disabled={isSubmitting || isUploading}
+            className="px-6 py-2.5 rounded bg-primary text-on-primary font-label text-label-lg hover:bg-primary-hover disabled:opacity-60 transition-colors"
           >
-            {isEditMode ? "Save Changes" : "Save Product"}
+            {isSubmitting
+              ? "Saving..."
+              : isEditMode
+                ? "Save Changes"
+                : "Save Product"}
           </button>
         </div>
       </form>

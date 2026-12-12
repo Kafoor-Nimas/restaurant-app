@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { revalidatePath } from "next/cache";
 import mongoose from "mongoose";
 import connectDB from "@/lib/db";
 import Product from "@/models/Product";
@@ -171,6 +172,10 @@ export async function POST(req: Request) {
       isAvailable: resolvedAvailability,
       isFeatured: Boolean(isFeatured),
     });
+
+    revalidatePath("/admin/products");
+    revalidatePath("/admin");
+    revalidatePath("/menu");
 
     return NextResponse.json(
       {

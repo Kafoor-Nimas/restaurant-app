@@ -1,27 +1,21 @@
 "use client";
 
-import { ProductCategory } from "@/data/adminProductsData";
-
-const PRODUCT_CATEGORIES: ProductCategory[] = [
-  "Burgers",
-  "Pizza",
-  "Pasta",
-  "Rice and Meals",
-  "Desserts",
-  "Beverages",
-];
+import { CategoryOption } from "./ProductForm";
 
 interface ProductDetailsFieldsProps {
   name: string;
   onNameChange: (value: string) => void;
   price: string;
   onPriceChange: (value: string) => void;
-  category: ProductCategory;
-  onCategoryChange: (value: ProductCategory) => void;
+  category: string;
+  categories: CategoryOption[];
+  onCategoryChange: (value: string) => void;
   description: string;
   onDescriptionChange: (value: string) => void;
   isAvailable: boolean;
   onAvailableChange: (checked: boolean) => void;
+  isFeatured?: boolean;
+  onFeaturedChange?: (checked: boolean) => void;
 }
 
 export default function ProductDetailsFields({
@@ -30,11 +24,14 @@ export default function ProductDetailsFields({
   price,
   onPriceChange,
   category,
+  categories,
   onCategoryChange,
   description,
   onDescriptionChange,
   isAvailable,
   onAvailableChange,
+  isFeatured = false,
+  onFeaturedChange,
 }: ProductDetailsFieldsProps) {
   return (
     <div className="lg:col-span-7 flex flex-col gap-5">
@@ -77,15 +74,20 @@ export default function ProductDetailsFields({
           </label>
           <select
             id="prod-category"
+            required
             value={category}
-            onChange={(e) => onCategoryChange(e.target.value as ProductCategory)}
+            onChange={(e) => onCategoryChange(e.target.value)}
             className="w-full px-3.5 py-2.5 rounded bg-surface border border-outline-variant text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 font-body text-body-md outline-none"
           >
-            {PRODUCT_CATEGORIES.map((cat) => (
-              <option key={cat} value={cat}>
-                {cat}
-              </option>
-            ))}
+            {categories.length === 0 ? (
+              <option value="">No active categories</option>
+            ) : (
+              categories.map((cat) => (
+                <option key={cat.id} value={cat.id}>
+                  {cat.name}
+                </option>
+              ))
+            )}
           </select>
         </div>
       </div>
@@ -126,6 +128,30 @@ export default function ProductDetailsFields({
           </span>
         </label>
       </div>
+
+      {/* Featured Toggle */}
+      {onFeaturedChange && (
+        <div className="flex items-center justify-between p-4 rounded-lg bg-surface border border-outline-variant">
+          <div>
+            <p className="font-label text-label-lg text-on-surface-card">Featured Dish</p>
+            <p className="font-body text-body-sm text-on-surface-muted">
+              Highlight this dish in the featured signature section on the homepage.
+            </p>
+          </div>
+          <label className="inline-flex items-center gap-2.5 cursor-pointer">
+            <input
+              id="prod-featured"
+              type="checkbox"
+              checked={isFeatured}
+              onChange={(e) => onFeaturedChange(e.target.checked)}
+              className="rounded border-outline text-primary focus:ring-primary w-5 h-5"
+            />
+            <span className="font-label text-label-md text-primary">
+              {isFeatured ? "Featured" : "Standard"}
+            </span>
+          </label>
+        </div>
+      )}
     </div>
   );
 }

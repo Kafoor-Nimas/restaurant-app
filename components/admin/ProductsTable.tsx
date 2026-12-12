@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { AdminProduct } from "@/data/adminProductsData";
 
 interface ProductsTableProps {
@@ -97,29 +98,32 @@ export default function ProductsTable({
                     </td>
                     <td className="py-3.5 px-5">
                       <div className="flex items-center justify-end gap-2">
-                        <button
-                          type="button"
-                          aria-label={`View ${product.name}`}
-                          className="w-8 h-8 rounded border border-outline-variant text-on-surface hover:bg-surface-muted flex items-center justify-center"
+                        <Link
+                          href="/menu"
+                          aria-label={`View ${product.name} on menu`}
+                          title="View on menu"
+                          className="w-8 h-8 rounded border border-outline-variant text-on-surface hover:bg-surface-muted flex items-center justify-center transition-colors"
                         >
                           <span className="material-symbols-outlined text-title-md" aria-hidden="true">
                             visibility
                           </span>
-                        </button>
-                        <button
-                          type="button"
+                        </Link>
+                        <Link
+                          href={`/admin/products/add?id=${product.id}`}
                           aria-label={`Edit ${product.name}`}
-                          className="w-8 h-8 rounded border border-outline-variant text-primary hover:bg-primary-container flex items-center justify-center"
+                          title="Edit product"
+                          className="w-8 h-8 rounded border border-outline-variant text-primary hover:bg-primary-container flex items-center justify-center transition-colors"
                         >
                           <span className="material-symbols-outlined text-title-md" aria-hidden="true">
                             edit
                           </span>
-                        </button>
+                        </Link>
                         <button
                           type="button"
                           onClick={() => onRequestDelete(product)}
                           aria-label={`Delete ${product.name}`}
-                          className="w-8 h-8 rounded border border-outline-variant text-on-danger-container hover:bg-danger-container flex items-center justify-center"
+                          title="Delete product"
+                          className="w-8 h-8 rounded border border-outline-variant text-on-danger-container hover:bg-danger-container flex items-center justify-center transition-colors"
                         >
                           <span className="material-symbols-outlined text-title-md" aria-hidden="true">
                             delete

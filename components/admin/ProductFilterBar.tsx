@@ -1,13 +1,13 @@
 "use client";
 
 import Link from "next/link";
-import { ADMIN_PRODUCT_CATEGORIES, ProductCategory } from "@/data/adminProductsData";
 
 interface ProductFilterBarProps {
   searchQuery: string;
   onSearchChange: (value: string) => void;
-  selectedCategory: "All" | ProductCategory;
-  onCategoryChange: (category: "All" | ProductCategory) => void;
+  selectedCategory: string;
+  onCategoryChange: (category: string) => void;
+  categories?: string[];
 }
 
 export default function ProductFilterBar({
@@ -15,7 +15,10 @@ export default function ProductFilterBar({
   onSearchChange,
   selectedCategory,
   onCategoryChange,
+  categories = [],
 }: ProductFilterBarProps) {
+  const filterOptions = ["All", ...categories];
+
   return (
     <div className="bg-surface-card rounded-lg border border-outline-variant p-4 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
       <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 flex-1">
@@ -38,11 +41,11 @@ export default function ProductFilterBar({
 
         <select
           value={selectedCategory}
-          onChange={(e) => onCategoryChange(e.target.value as "All" | ProductCategory)}
+          onChange={(e) => onCategoryChange(e.target.value)}
           aria-label="Filter by category"
           className="px-3.5 pr-7 py-2 rounded-lg bg-surface border border-outline-variant text-on-surface font-body text-body-sm focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none"
         >
-          {ADMIN_PRODUCT_CATEGORIES.map((category) => (
+          {filterOptions.map((category) => (
             <option key={category} value={category}>
               {category === "All" ? "All Categories" : category}
             </option>
@@ -51,7 +54,7 @@ export default function ProductFilterBar({
       </div>
 
       <Link
-        href="#add"
+        href="/admin/products/add"
         className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-lg transition-colors"
       >
         <span className="material-symbols-outlined text-title-md" aria-hidden="true">
