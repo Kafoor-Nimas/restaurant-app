@@ -1,8 +1,14 @@
 import Link from "next/link";
 import Image from "next/image";
-import { CATEGORIES } from "@/data/menuData";
+import { CATEGORIES, Category } from "@/data/menuData";
 
-export default function Categories() {
+interface CategoriesProps {
+  categories?: Category[];
+}
+
+export default function Categories({
+  categories = CATEGORIES,
+}: CategoriesProps) {
   return (
     <section
       id="categories"
@@ -19,7 +25,7 @@ export default function Categories() {
             </p>
           </div>
           <Link
-            href="#popular-menu"
+            href="/menu"
             className="font-label text-label-lg text-primary hover:underline inline-flex items-center gap-1.5"
           >
             <span>Browse all dishes</span>
@@ -33,10 +39,10 @@ export default function Categories() {
         </div>
 
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-5 items-stretch">
-          {CATEGORIES.map((category) => (
+          {categories.map((category) => (
             <Link
               key={category.name}
-              href="#popular-menu"
+              href={`/menu?category=${encodeURIComponent(category.name)}`}
               className="group bg-surface text-on-surface rounded-lg border border-outline-variant p-3 flex flex-col items-center gap-3 text-center transition-transform duration-card-hover ease-card-hover hover:-translate-y-1"
             >
               <div className="relative w-full aspect-square rounded overflow-hidden bg-surface-muted">

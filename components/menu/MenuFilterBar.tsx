@@ -1,11 +1,12 @@
-import { MENU_CATEGORIES, MenuCategory } from "@/data/fullMenuData";
+import { MENU_CATEGORIES } from "@/data/fullMenuData";
 
 interface MenuFilterBarProps {
   searchQuery: string;
   onSearchChange: (value: string) => void;
-  activeCategory: MenuCategory;
-  onCategoryChange: (category: MenuCategory) => void;
+  activeCategory: string;
+  onCategoryChange: (category: string) => void;
   resultsCount: number;
+  categories?: string[];
 }
 
 export default function MenuFilterBar({
@@ -14,6 +15,7 @@ export default function MenuFilterBar({
   activeCategory,
   onCategoryChange,
   resultsCount,
+  categories = [...MENU_CATEGORIES],
 }: MenuFilterBarProps) {
   return (
     <section
@@ -52,7 +54,7 @@ export default function MenuFilterBar({
           aria-label="Filter menu by category"
           className="flex flex-wrap items-center gap-2.5"
         >
-          {MENU_CATEGORIES.map((category) => {
+          {categories.map((category) => {
             const isSelected = activeCategory === category;
             return (
               <button

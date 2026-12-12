@@ -6,7 +6,13 @@ import Image from "next/image";
 import { POPULAR_DISHES, Dish } from "@/data/menuData";
 import DishModal from "./DishModal";
 
-export default function PopularMenu() {
+interface PopularMenuProps {
+  dishes?: Dish[];
+}
+
+export default function PopularMenu({
+  dishes = POPULAR_DISHES,
+}: PopularMenuProps) {
   const [selectedDish, setSelectedDish] = useState<Dish | null>(null);
 
   return (
@@ -22,7 +28,7 @@ export default function PopularMenu() {
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch">
-          {POPULAR_DISHES.map((dish) => (
+          {dishes.map((dish) => (
             <article
               key={dish.id}
               className="group bg-surface-card text-on-surface-card rounded-lg border border-outline-variant shadow-sm overflow-hidden flex flex-col h-full transition-transform duration-card-hover ease-card-hover hover:-translate-y-1"
@@ -79,7 +85,7 @@ export default function PopularMenu() {
 
         <div className="flex justify-center pt-2">
           <Link
-            href="#popular-menu"
+            href="/menu"
             className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded bg-primary text-on-primary hover:bg-primary-hover transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
           >
             <span
