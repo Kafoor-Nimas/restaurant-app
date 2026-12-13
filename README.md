@@ -6,6 +6,24 @@ A full-stack restaurant web application and live menu management system built wi
 
 ---
 
+## Screenshots
+
+### Public Home
+
+![SAVORÉ Public Home](./docs/screenshots/home.png)
+
+### Public Menu
+
+![SAVORÉ Public Menu](./docs/screenshots/menu.png)
+
+### Admin Dashboard
+
+![Admin Products Dashboard](./docs/screenshots/dashboard.png)
+
+### Admin Categories
+
+![Admin Edit Product Form](./docs/screenshots/admin-categories.png)
+
 ## Features
 
 - **Public Menu Experience:** Browse dishes by category, view dish details, availability status, and featured highlights.
@@ -51,7 +69,7 @@ A full-stack restaurant web application and live menu management system built wi
 ### 1. Clone the repository
 
 ```bash
-git clone [https://github.com/](https://github.com/)Kafoor-Nimas/restaurant-app.git
+git clone [https://github.com/Kafoor-Nimas/restaurant-app.git](https://github.com/)
 cd restaurant-app
 ```
 
@@ -92,16 +110,16 @@ Open [http://localhost:3000](http://localhost:3000) in your browser to view the 
 
 ## Scripts
 
-| Command | Description |
-| :--- | :--- |
-| `npm run dev` | Starts the local development server |
+| Command         | Description                           |
+| :-------------- | :------------------------------------ |
+| `npm run dev`   | Starts the local development server   |
 | `npm run build` | Creates an optimized production build |
-| `npm run start` | Runs the compiled production server |
-| `npm run lint` | Runs ESLint across the codebase |
+| `npm run start` | Runs the compiled production server   |
+| `npm run lint`  | Runs ESLint across the codebase       |
 
 ---
 
 ## Deployment
 
 This project is deployed on **Vercel**. Pushing changes to the `main` branch automatically triggers a new production deployment. Ensure all required environment variables from `.env` are configured in your Vercel project settings.
-Added 
+Added
