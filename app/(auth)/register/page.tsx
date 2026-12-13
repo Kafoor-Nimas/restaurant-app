@@ -4,13 +4,14 @@ import RegisterForm from "@/components/auth/RegisterForm";
 
 export const metadata: Metadata = {
   title: "SAVORÉ — Create Your Account",
-  description: "Create an account for faster inquiries, saved favorites, and chef tasting invites.",
+  description:
+    "Create an account for faster inquiries, saved favorites, and chef tasting invites.",
 };
 
 export default function RegisterPage() {
   return (
     <AuthSplitCard
-      imageSrc={"/registerImage.jfif"}
+      imageSrc={"/registerImage.jpg"}
       imageAlt="Seasonal sourdough, antipasti, and aperitif welcome table at SAVORÉ"
       eyebrow="JOIN SAVORÉ"
       panelTitle="Taste Seasonal Craft"

@@ -19,13 +19,13 @@ export default function Hero() {
           </p>
           <div className="flex flex-wrap items-center gap-4 pt-1">
             <Link
-              href="#popular-menu"
+              href="/menu"
               className="inline-flex items-center justify-center px-6 py-3 rounded bg-primary text-on-primary hover:bg-primary-hover transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
             >
               <span className="font-label text-label-lg">Explore Our Menu</span>
             </Link>
             <Link
-              href="#about-preview"
+              href="/about"
               className="inline-flex items-center justify-center px-6 py-3 rounded border border-primary text-primary bg-transparent hover:bg-primary hover:text-on-primary transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
             >
               <span className="font-label text-label-lg">Discover More</span>
@@ -41,7 +41,7 @@ export default function Hero() {
         <div className="lg:col-span-6 relative">
           <div className="relative aspect-[4/3] w-full rounded-xl overflow-hidden shadow-md border border-outline-variant bg-surface-card">
             <Image
-              src={"/hero2.jfif"}
+              src={"/hero2.jpg"}
               alt="SAVORÉ signature pan-seared herb salmon with seasonal roasted vegetables"
               fill
               priority

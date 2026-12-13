@@ -42,7 +42,7 @@ export default function PrivateDiningHighlight({
 
         <div className="lg:col-span-6 relative aspect-[4/3] rounded-xl overflow-hidden shadow-xl border border-primary-hover bg-primary-hover">
           <Image
-            src={"/special.jfif"}
+            src={"/special.jpg"}
             alt="Private courtyard dining table set for a group gathering at SAVORÉ"
             fill
             sizes="(max-width: 1024px) 100vw, 50vw"

@@ -7,7 +7,7 @@ export default function CallToAction() {
       <div className="max-w-[1600px] mx-auto px-6">
         <div className="relative rounded-xl overflow-hidden shadow-md border border-outline-variant bg-primary text-on-primary min-h-[340px] flex items-center">
           <Image
-            src={"/call-to-action.jfif"}
+            src={"/call-to-action.jpg"}
             alt="Candlelit evening dinner table at SAVORÉ with handmade pasta, sourdough, and wine"
             fill
             sizes="(max-width: 1280px) 100vw, 1280px"

@@ -191,7 +191,7 @@ const SEED_PRODUCTS = [
       "Creamy Carnaroli risotto simmered in roasted vegetable stock with caramelized chanterelle mushrooms, fresh thyme, and aged Parmigiano-Reggiano.",
     isAvailable: true,
     isFeatured: false,
-    image: "/wild-mushroom-risotto2.jfif",
+    image: "/wild-mushroom-risotto2.jpg",
     cloudinaryPublicId: "seed-wild-mushroom-risotto",
   },
 ];

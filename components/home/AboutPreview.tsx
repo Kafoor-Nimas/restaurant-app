@@ -7,7 +7,7 @@ export default function AboutPreview() {
       <div className="max-w-[1600px] mx-auto px-6 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
         <div className="lg:col-span-6 relative aspect-[4/3] w-full rounded-xl overflow-hidden shadow-md border border-outline-variant bg-surface-card">
           <Image
-            src={"/about-preview2.jfif"}
+            src={"/about-preview2.jpg"}
             alt="SAVORÉ warm dining room with oak tables and forest green seating"
             fill
             sizes="(max-width: 1024px) 100vw, 50vw"

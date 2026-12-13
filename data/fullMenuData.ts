@@ -184,6 +184,6 @@ export const FULL_MENU_DISHES: MenuDish[] = [
       "Slow-simmered Carnaroli rice, roasted chanterelles, thyme, and aged Parmigiano crisp.",
     fullDescription:
       "Creamy Carnaroli risotto simmered in roasted vegetable stock with caramelized chanterelle mushrooms, fresh thyme, and aged Parmigiano-Reggiano.",
-    image: "/wild-mushroom-risotto2.jfif",
+    image: "/wild-mushroom-risotto2.jpg",
   },
 ];

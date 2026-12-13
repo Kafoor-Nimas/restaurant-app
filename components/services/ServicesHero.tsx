@@ -4,7 +4,7 @@ export default function ServicesHero() {
   return (
     <section className="relative overflow-hidden bg-primary text-on-primary">
       <Image
-        src={"/services-hero.jfif"}
+        src={"/services-hero.jpg"}
         alt="Warm European bistro dining room at SAVORÉ"
         fill
         priority

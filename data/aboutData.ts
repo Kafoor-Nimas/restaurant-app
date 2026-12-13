@@ -1,22 +1,22 @@
 export const ABOUT_IMAGES = {
   heroPass: {
-    src: "/heroPass.jfif",
+    src: "/heroPass.jpg",
     alt: "Chefs plating fresh handmade pasta at the open pass in SAVORÉ",
   },
   woodFiredOven: {
-    src: "/woodFiredOven.jfif",
+    src: "/woodFiredOven.jpg",
     alt: "Wood-fired brick pizza oven",
   },
   rollingPasta: {
-    src: "/rollingPasta.jfif",
+    src: "/rollingPasta.jpg",
     alt: "Chef rolling fresh egg pasta",
   },
   heirloomHarvest: {
-    src: "/heirloomHarvest.jfif",
+    src: "/heirloomHarvest.jpg",
     alt: "Fresh heirloom tomatoes, basil, and olive oil",
   },
   sunlitDiningRoom: {
-    src: "/sunlitDiningRoom.jfif",
+    src: "/sunlitDiningRoom.jpg",
     alt: "Sunlit dining room corner at SAVORÉ with oak table and rosemary",
   },
 };

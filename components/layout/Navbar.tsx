@@ -1,8 +1,8 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 
 const NAV_LINKS = [
   { label: "Home", href: "/" },
@@ -11,15 +11,66 @@ const NAV_LINKS = [
   { label: "About Us", href: "/about" },
 ];
 
+interface SessionUser {
+  id: string;
+  name?: string;
+  email: string;
+  role: "admin" | "user" | string;
+}
+
 export default function Navbar() {
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
+  const [user, setUser] = useState<SessionUser | null>(null);
+  const [isAuthLoaded, setIsAuthLoaded] = useState(false);
+
   const pathname = usePathname();
+  const router = useRouter();
   const closeDrawer = () => setIsDrawerOpen(false);
+
+  useEffect(() => {
+    let active = true;
+
+    fetch("/api/auth/me", { cache: "no-store" })
+      .then((res) => (res.ok ? res.json() : { user: null }))
+      .then((data) => {
+        if (!active) return;
+        setUser(data.user ?? null);
+        setIsAuthLoaded(true);
+      })
+      .catch(() => {
+        if (!active) return;
+        setUser(null);
+        setIsAuthLoaded(true);
+      });
+
+    return () => {
+      active = false;
+    };
+  }, [pathname]);
+
+  const handleLogout = async () => {
+    try {
+      await fetch("/api/auth/logout", { method: "POST" });
+    } finally {
+      setUser(null);
+      closeDrawer();
+      router.push("/");
+      router.refresh();
+    }
+  };
 
   const isLinkActive = (href: string) => {
     if (href === "/") return pathname === "/";
     return pathname.startsWith(href);
   };
+
+  const isAdmin = user?.role === "admin";
+
+  const desktopActionBtnClass =
+    "inline-flex items-center justify-center gap-1.5 font-label text-label-lg text-primary border border-primary rounded px-4 py-2 hover:bg-primary hover:text-on-primary transition-colors duration-state-change";
+
+  const mobileActionBtnClass =
+    "inline-flex items-center justify-center gap-1.5 font-label text-label-lg text-primary py-2.5 rounded border border-primary bg-surface-card hover:bg-primary hover:text-on-primary transition-colors duration-state-change";
 
   return (
     <>
@@ -65,18 +116,39 @@ export default function Navbar() {
           </nav>
 
           <div className="hidden lg:flex items-center gap-4">
-            <Link
-              href="/login"
-              className="font-label text-label-lg text-on-surface hover:text-primary px-3 py-2 transition-colors duration-state-change"
-            >
-              Login
-            </Link>
-            <Link
-              href="/register"
-              className="font-label text-label-lg text-primary border border-primary rounded px-4 py-2 hover:bg-primary hover:text-on-primary transition-colors duration-state-change"
-            >
-              Register
-            </Link>
+            {isAuthLoaded && user ? (
+              <>
+                {isAdmin && (
+                  <Link href="/admin" className={desktopActionBtnClass}>
+                    <span
+                      className="material-symbols-outlined text-title-md"
+                      aria-hidden="true"
+                    >
+                      admin_panel_settings
+                    </span>
+                    <span>Admin Panel</span>
+                  </Link>
+                )}
+                <button
+                  type="button"
+                  onClick={handleLogout}
+                  className={desktopActionBtnClass}
+                >
+                  <span
+                    className="material-symbols-outlined text-title-md"
+                    aria-hidden="true"
+                  >
+                    logout
+                  </span>
+                  <span>Logout</span>
+                </button>
+              </>
+            ) : (
+              <Link href="/login" className={desktopActionBtnClass}>
+                Login
+              </Link>
+            )}
+
             <Link
               href="/menu"
               className="inline-flex items-center justify-center px-6 py-3 rounded bg-primary text-on-primary hover:bg-primary-hover transition-colors duration-state-change ease-state-change"
@@ -150,20 +222,46 @@ export default function Navbar() {
               })}
             </nav>
             <div className="pt-4 border-t border-outline-variant flex flex-col gap-3">
-              <Link
-                href="/login"
-                onClick={closeDrawer}
-                className="text-center font-label text-label-lg text-on-surface py-2.5 rounded border border-outline-variant bg-surface-card"
-              >
-                Login
-              </Link>
-              <Link
-                href="/register"
-                onClick={closeDrawer}
-                className="text-center font-label text-label-lg text-primary py-2.5 rounded border border-primary"
-              >
-                Register
-              </Link>
+              {isAuthLoaded && user ? (
+                <>
+                  {isAdmin && (
+                    <Link
+                      href="/admin"
+                      onClick={closeDrawer}
+                      className={mobileActionBtnClass}
+                    >
+                      <span
+                        className="material-symbols-outlined text-title-md"
+                        aria-hidden="true"
+                      >
+                        admin_panel_settings
+                      </span>
+                      <span>Admin Panel</span>
+                    </Link>
+                  )}
+                  <button
+                    type="button"
+                    onClick={handleLogout}
+                    className={mobileActionBtnClass}
+                  >
+                    <span
+                      className="material-symbols-outlined text-title-md"
+                      aria-hidden="true"
+                    >
+                      logout
+                    </span>
+                    <span>Logout</span>
+                  </button>
+                </>
+              ) : (
+                <Link
+                  href="/login"
+                  onClick={closeDrawer}
+                  className={mobileActionBtnClass}
+                >
+                  Login
+                </Link>
+              )}
               <Link
                 href="/menu"
                 onClick={closeDrawer}
