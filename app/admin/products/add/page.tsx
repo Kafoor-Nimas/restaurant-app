@@ -55,6 +55,7 @@ async function ProductFormContent({
 
   return (
     <ProductForm
+      key={initialProduct?.id ?? "new"}
       categories={categoryOptions}
       initialProduct={initialProduct}
     />
