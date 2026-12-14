@@ -13,6 +13,7 @@ export interface MenuDish {
   alt: string;
   category: Exclude<MenuCategory, "All">;
   price: string;
+  numericPrice?: number;
   available: boolean;
   shortDescription: string;
   fullDescription: string;

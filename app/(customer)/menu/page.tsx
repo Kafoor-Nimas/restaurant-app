@@ -42,18 +42,20 @@ async function MenuContent({
       name: string;
     } | null;
 
-    return {
+        return {
       id: p._id.toString(),
       name: p.name,
       alt: p.name,
       category: (cat?.name ?? "Uncategorized") as MenuDish["category"],
       price: `$${p.price.toFixed(2)}`,
+      numericPrice: p.price,
       shortDescription: p.description,
       fullDescription: p.description,
       image: p.image,
       available: p.isAvailable,
       featured: p.isFeatured,
     };
+
   });
 
   const categories = ["All", ...categoryDocs.map((c) => c.name)];
