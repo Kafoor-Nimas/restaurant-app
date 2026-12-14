@@ -7,7 +7,7 @@ export default function Footer() {
   const [email, setEmail] = useState("");
   const [subscribed, setSubscribed] = useState(false);
 
-  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
+  const handleNewsletter = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (!email.trim()) return;
     setSubscribed(true);
@@ -16,7 +16,7 @@ export default function Footer() {
 
   return (
     <footer className="bg-primary text-on-primary border-t border-primary-hover pt-14 pb-8">
-      <div className="max-w-[1600px] mx-auto px-6 flex flex-col gap-12">
+      <div className="max-w-[1280px] mx-auto px-6 flex flex-col gap-12">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
           <div className="flex flex-col gap-4">
             <div className="inline-flex items-center gap-2.5">
@@ -37,7 +37,7 @@ export default function Footer() {
               seasonal ingredients.
             </p>
             <div className="flex items-center gap-3 pt-1">
-              <Link
+              <a
                 href="#instagram"
                 aria-label="Instagram"
                 className="w-9 h-9 rounded-full bg-primary-hover text-on-primary flex items-center justify-center hover:bg-accent hover:text-on-accent transition-colors"
@@ -48,8 +48,8 @@ export default function Footer() {
                 >
                   photo_camera
                 </span>
-              </Link>
-              <Link
+              </a>
+              <a
                 href="#facebook"
                 aria-label="Facebook"
                 className="w-9 h-9 rounded-full bg-primary-hover text-on-primary flex items-center justify-center hover:bg-accent hover:text-on-accent transition-colors"
@@ -60,8 +60,8 @@ export default function Footer() {
                 >
                   public
                 </span>
-              </Link>
-              <Link
+              </a>
+              <a
                 href="#mail"
                 aria-label="Email"
                 className="w-9 h-9 rounded-full bg-primary-hover text-on-primary flex items-center justify-center hover:bg-accent hover:text-on-accent transition-colors"
@@ -72,7 +72,7 @@ export default function Footer() {
                 >
                   mail
                 </span>
-              </Link>
+              </a>
             </div>
           </div>
 
@@ -121,11 +121,11 @@ export default function Footer() {
               Visit &amp; Hours
             </h3>
             <p className="font-body text-body-sm text-primary-container">
-              418 Main Street, Colombo 10
+              No. 25, Colombo Road, Sri Lanka
               <br />
               hello@savorebistro.com
               <br />
-              (+94) 778945679
+              077 123 4567
             </p>
             <p className="font-body text-body-sm text-primary-container">
               Mon–Thu: 11:30 AM – 10:00 PM
@@ -141,7 +141,7 @@ export default function Footer() {
             <p className="font-body text-body-sm text-primary-container">
               Receive seasonal menu previews and chef tasting invitations.
             </p>
-            <form onSubmit={handleSubmit} className="flex flex-col gap-2.5">
+            <form onSubmit={handleNewsletter} className="flex flex-col gap-2.5">
               <input
                 type="email"
                 required

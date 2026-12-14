@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
+import { useCart } from "@/context/CartContext";
 
 const NAV_LINKS = [
   { label: "Home", href: "/" },
@@ -23,6 +24,7 @@ export default function Navbar() {
   const [user, setUser] = useState<SessionUser | null>(null);
   const [isAuthLoaded, setIsAuthLoaded] = useState(false);
 
+  const { totalItems } = useCart();
   const pathname = usePathname();
   const router = useRouter();
   const closeDrawer = () => setIsDrawerOpen(false);
@@ -65,6 +67,7 @@ export default function Navbar() {
   };
 
   const isAdmin = user?.role === "admin";
+  const isCartActive = pathname === "/cart";
 
   const desktopActionBtnClass =
     "inline-flex items-center justify-center gap-1.5 font-label text-label-lg text-primary border border-primary rounded px-4 py-2 hover:bg-primary hover:text-on-primary transition-colors duration-state-change";
@@ -115,6 +118,7 @@ export default function Navbar() {
             })}
           </nav>
 
+          {/* Desktop Actions */}
           <div className="hidden lg:flex items-center gap-4">
             {isAuthLoaded && user ? (
               <>
@@ -150,6 +154,29 @@ export default function Navbar() {
             )}
 
             <Link
+              href="/cart"
+              aria-label="Shopping cart"
+              aria-current={isCartActive ? "page" : undefined}
+              className={
+                isCartActive
+                  ? "relative inline-flex items-center justify-center w-11 h-11 rounded bg-primary text-on-primary border border-primary transition-colors duration-state-change"
+                  : "relative inline-flex items-center justify-center w-11 h-11 rounded bg-surface-card border border-primary text-primary hover:bg-primary hover:text-on-primary transition-colors duration-state-change"
+              }
+            >
+              <span
+                className="material-symbols-outlined text-title-lg"
+                aria-hidden="true"
+              >
+                shopping_cart
+              </span>
+              {totalItems > 0 && (
+                <span className="absolute -top-1.5 -right-1.5 min-w-[20px] h-5 px-1 rounded-full bg-accent text-on-accent font-label text-label-sm flex items-center justify-center tabular-nums">
+                  {totalItems}
+                </span>
+              )}
+            </Link>
+
+            <Link
               href="/menu"
               className="inline-flex items-center justify-center px-6 py-3 rounded bg-primary text-on-primary hover:bg-primary-hover transition-colors duration-state-change ease-state-change"
             >
@@ -157,20 +184,46 @@ export default function Navbar() {
             </Link>
           </div>
 
-          <button
-            type="button"
-            onClick={() => setIsDrawerOpen(true)}
-            aria-label="Open navigation menu"
-            aria-expanded={isDrawerOpen}
-            className="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded bg-surface-card border border-outline-variant text-on-surface"
-          >
-            <span
-              className="material-symbols-outlined text-headline-sm"
-              aria-hidden="true"
+          {/* Mobile Actions (Cart + Hamburger) */}
+          <div className="lg:hidden flex items-center gap-2.5">
+            <Link
+              href="/cart"
+              aria-label="Shopping cart"
+              aria-current={isCartActive ? "page" : undefined}
+              className={
+                isCartActive
+                  ? "relative inline-flex items-center justify-center w-11 h-11 rounded bg-primary text-on-primary border border-primary"
+                  : "relative inline-flex items-center justify-center w-11 h-11 rounded bg-surface-card border border-primary text-primary"
+              }
             >
-              menu
-            </span>
-          </button>
+              <span
+                className="material-symbols-outlined text-title-lg"
+                aria-hidden="true"
+              >
+                shopping_cart
+              </span>
+              {totalItems > 0 && (
+                <span className="absolute -top-1.5 -right-1.5 min-w-[20px] h-5 px-1 rounded-full bg-accent text-on-accent font-label text-label-sm flex items-center justify-center tabular-nums">
+                  {totalItems}
+                </span>
+              )}
+            </Link>
+
+            <button
+              type="button"
+              onClick={() => setIsDrawerOpen(true)}
+              aria-label="Open navigation menu"
+              aria-expanded={isDrawerOpen}
+              className="inline-flex items-center justify-center w-11 h-11 rounded bg-surface-card border border-outline-variant text-on-surface"
+            >
+              <span
+                className="material-symbols-outlined text-headline-sm"
+                aria-hidden="true"
+              >
+                menu
+              </span>
+            </button>
+          </div>
         </div>
       </header>
 
@@ -195,7 +248,7 @@ export default function Navbar() {
                 type="button"
                 onClick={closeDrawer}
                 aria-label="Close navigation menu"
-                className="inline-flex items-center justify-center w-10 h-10 rounded bg-surface-card border border-outline-variant text-on-surface"
+                className="inline-flex items-center justify-center w-11 h-11 rounded bg-surface-card border border-outline-variant text-on-surface"
               >
                 <span className="material-symbols-outlined" aria-hidden="true">
                   close

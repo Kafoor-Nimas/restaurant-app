@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Inter, Playfair_Display } from "next/font/google";
 import "./globals.css";
+import { CartProvider } from "@/context/CartContext";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -42,7 +43,7 @@ export default function RootLayout({
         suppressHydrationWarning
         className="min-h-screen bg-surface text-on-surface font-body antialiased flex flex-col"
       >
-        {children}
+        <CartProvider>{children}</CartProvider>
       </body>
     </html>
   );
