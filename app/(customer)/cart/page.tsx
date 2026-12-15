@@ -21,7 +21,7 @@ export default function CartPage() {
 
   return (
     <div className="py-10 lg:py-16 bg-surface text-on-surface">
-      <div className="max-w-[1280px] mx-auto px-6 flex flex-col gap-8">
+      <div className="max-w-[1500px] mx-auto px-6 flex flex-col gap-8">
         <CartHeader dishCount={items.length} totalItems={totalItems} />
 
         {removedBannerText && (
