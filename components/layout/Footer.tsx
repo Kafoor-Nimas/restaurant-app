@@ -16,7 +16,7 @@ export default function Footer() {
 
   return (
     <footer className="bg-primary text-on-primary border-t border-primary-hover pt-14 pb-8">
-      <div className="max-w-[1280px] mx-auto px-6 flex flex-col gap-12">
+      <div className="max-w-[1600px] mx-auto px-6 flex flex-col gap-12">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
           <div className="flex flex-col gap-4">
             <div className="inline-flex items-center gap-2.5">
