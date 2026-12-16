@@ -11,6 +11,7 @@ interface AdminSidebarProps {
 
 const ADMIN_NAV_ITEMS = [
   { label: "Dashboard", href: "/admin", icon: "dashboard" },
+  { label: "Orders", href: "/admin/orders", icon: "receipt_long" },
   { label: "Products", href: "/admin/products", icon: "inventory_2" },
   { label: "Categories", href: "/admin/categories", icon: "category" },
   { label: "Add Product", href: "/admin/products/add", icon: "add_circle" },

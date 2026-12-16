@@ -4,6 +4,7 @@ import { ReactNode } from "react";
 
 interface AdminTopbarProps {
   title: string;
+  subtitle?: string;
   showSearch?: boolean;
   showNotifications?: boolean;
   rightAction?: ReactNode;
@@ -12,6 +13,7 @@ interface AdminTopbarProps {
 
 export default function AdminTopbar({
   title,
+  subtitle,
   showSearch = false,
   showNotifications = true,
   rightAction,
@@ -30,7 +32,16 @@ export default function AdminTopbar({
             menu
           </span>
         </button>
-        <h1 className="font-headline text-headline-sm text-on-surface-card">{title}</h1>
+        <div>
+          <h1 className="font-headline text-headline-sm text-on-surface-card">
+            {title}
+          </h1>
+          {subtitle && (
+            <p className="hidden sm:block font-body text-body-sm text-on-surface-muted">
+              {subtitle}
+            </p>
+          )}
+        </div>
       </div>
 
       <div className="flex items-center gap-4">
@@ -59,7 +70,10 @@ export default function AdminTopbar({
             aria-label="Notifications"
             className="relative w-10 h-10 rounded-full bg-surface-muted text-on-surface flex items-center justify-center hover:bg-outline-variant transition-colors"
           >
-            <span className="material-symbols-outlined text-title-lg" aria-hidden="true">
+            <span
+              className="material-symbols-outlined text-title-lg"
+              aria-hidden="true"
+            >
               notifications
             </span>
             <span className="absolute top-2 right-2.5 w-2 h-2 rounded-full bg-accent" />
@@ -68,7 +82,7 @@ export default function AdminTopbar({
 
         <div className="flex items-center gap-2.5 pl-2 border-l border-outline-variant">
           <div className="w-9 h-9 rounded-full bg-primary text-on-primary flex items-center justify-center font-label text-label-lg">
-            ER
+            NK
           </div>
           <div className="hidden sm:flex flex-col">
             <span className="font-label text-label-lg text-on-surface-card leading-tight">
