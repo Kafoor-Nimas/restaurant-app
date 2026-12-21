@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useCart } from "@/context/CartContext";
@@ -21,9 +21,11 @@ interface SessionUser {
 
 export default function Navbar() {
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
+  const [isUserMenuOpen, setIsUserMenuOpen] = useState(false);
   const [user, setUser] = useState<SessionUser | null>(null);
   const [isAuthLoaded, setIsAuthLoaded] = useState(false);
 
+  const userMenuRef = useRef<HTMLDivElement>(null);
   const { totalItems } = useCart();
   const pathname = usePathname();
   const router = useRouter();
@@ -50,11 +52,26 @@ export default function Navbar() {
     };
   }, [pathname]);
 
+  useEffect(() => {
+    function handleClickOutside(e: MouseEvent) {
+      if (
+        userMenuRef.current &&
+        !userMenuRef.current.contains(e.target as Node)
+      ) {
+        setIsUserMenuOpen(false);
+      }
+    }
+
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, []);
+
   const handleLogout = async () => {
     try {
       await fetch("/api/auth/logout", { method: "POST" });
     } finally {
       setUser(null);
+      setIsUserMenuOpen(false);
       closeDrawer();
       router.push("/");
       router.refresh();
@@ -119,40 +136,7 @@ export default function Navbar() {
           </nav>
 
           {/* Desktop Actions */}
-          <div className="hidden lg:flex items-center gap-4">
-            {isAuthLoaded && user ? (
-              <>
-                {isAdmin && (
-                  <Link href="/admin" className={desktopActionBtnClass}>
-                    <span
-                      className="material-symbols-outlined text-title-md"
-                      aria-hidden="true"
-                    >
-                      admin_panel_settings
-                    </span>
-                    <span>Admin Panel</span>
-                  </Link>
-                )}
-                <button
-                  type="button"
-                  onClick={handleLogout}
-                  className={desktopActionBtnClass}
-                >
-                  <span
-                    className="material-symbols-outlined text-title-md"
-                    aria-hidden="true"
-                  >
-                    logout
-                  </span>
-                  <span>Logout</span>
-                </button>
-              </>
-            ) : (
-              <Link href="/login" className={desktopActionBtnClass}>
-                Login
-              </Link>
-            )}
-
+          <div className="hidden lg:flex items-center gap-3">
             <Link
               href="/cart"
               aria-label="Shopping cart"
@@ -182,6 +166,97 @@ export default function Navbar() {
             >
               <span className="font-label text-label-lg">Order Now</span>
             </Link>
+
+            {/* Auth Control (User Dropdown when logged in, Login button when logged out) */}
+            {isAuthLoaded && user ? (
+              <div ref={userMenuRef} className="relative">
+                <button
+                  type="button"
+                  aria-label="User account menu"
+                  aria-expanded={isUserMenuOpen}
+                  aria-haspopup="menu"
+                  onClick={() => setIsUserMenuOpen((prev) => !prev)}
+                  className="inline-flex items-center justify-center gap-1 h-11 pl-2 pr-2.5 rounded-full bg-surface-card border border-outline-variant text-primary hover:border-primary hover:bg-primary-container/40 transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                >
+                  <span className="w-7 h-7 rounded-full bg-primary-container/60 text-primary flex items-center justify-center">
+                    <span
+                      className="material-symbols-outlined text-title-md"
+                      aria-hidden="true"
+                    >
+                      person
+                    </span>
+                  </span>
+                  <span
+                    className={`material-symbols-outlined text-title-md text-on-surface-muted transition-transform duration-state-change ${
+                      isUserMenuOpen ? "rotate-180" : ""
+                    }`}
+                    aria-hidden="true"
+                  >
+                    keyboard_arrow_down
+                  </span>
+                </button>
+
+                {isUserMenuOpen && (
+                  <div
+                    role="menu"
+                    className="absolute right-0 mt-2 w-52 bg-surface-card rounded-xl border border-outline-variant shadow-xl py-2 z-50"
+                  >
+                    {isAdmin && (
+                      <Link
+                        href="/admin"
+                        role="menuitem"
+                        onClick={() => setIsUserMenuOpen(false)}
+                        className="flex items-center gap-3 px-4 py-2.5 font-label text-label-lg text-on-surface-card hover:bg-surface-muted hover:text-primary transition-colors"
+                      >
+                        <span
+                          className="material-symbols-outlined text-title-md text-primary"
+                          aria-hidden="true"
+                        >
+                          admin_panel_settings
+                        </span>
+                        <span>Admin Panel</span>
+                      </Link>
+                    )}
+
+                    <Link
+                      href={isAdmin ? "/admin/orders" : "/order-tracking"}
+                      role="menuitem"
+                      onClick={() => setIsUserMenuOpen(false)}
+                      className="flex items-center gap-3 px-4 py-2.5 font-label text-label-lg text-on-surface-card hover:bg-surface-muted hover:text-primary transition-colors"
+                    >
+                      <span
+                        className="material-symbols-outlined text-title-md text-primary"
+                        aria-hidden="true"
+                      >
+                        receipt_long
+                      </span>
+                      <span>Orders</span>
+                    </Link>
+
+                    <div className="my-1.5 border-t border-outline-variant" />
+
+                    <button
+                      type="button"
+                      role="menuitem"
+                      onClick={handleLogout}
+                      className="w-full flex items-center gap-3 px-4 py-2.5 font-label text-label-lg text-on-danger-container hover:bg-danger-container transition-colors"
+                    >
+                      <span
+                        className="material-symbols-outlined text-title-md"
+                        aria-hidden="true"
+                      >
+                        logout
+                      </span>
+                      <span>Logout</span>
+                    </button>
+                  </div>
+                )}
+              </div>
+            ) : (
+              <Link href="/login" className={desktopActionBtnClass}>
+                Login
+              </Link>
+            )}
           </div>
 
           {/* Mobile Actions (Cart + Hamburger) */}
@@ -274,17 +349,17 @@ export default function Navbar() {
                 );
               })}
             </nav>
-            <div className="pt-4 border-t border-outline-variant flex flex-col gap-3">
+            <div className="pt-4 border-t border-outline-variant flex flex-col gap-2.5">
               {isAuthLoaded && user ? (
                 <>
                   {isAdmin && (
                     <Link
                       href="/admin"
                       onClick={closeDrawer}
-                      className={mobileActionBtnClass}
+                      className="inline-flex items-center gap-2.5 font-label text-label-lg text-on-surface py-2 px-3 rounded-lg bg-surface-card border border-outline-variant"
                     >
                       <span
-                        className="material-symbols-outlined text-title-md"
+                        className="material-symbols-outlined text-title-md text-primary"
                         aria-hidden="true"
                       >
                         admin_panel_settings
@@ -292,10 +367,23 @@ export default function Navbar() {
                       <span>Admin Panel</span>
                     </Link>
                   )}
+                  <Link
+                    href={isAdmin ? "/admin/orders" : "/order-tracking"}
+                    onClick={closeDrawer}
+                    className="inline-flex items-center gap-2.5 font-label text-label-lg text-on-surface py-2 px-3 rounded-lg bg-surface-card border border-outline-variant"
+                  >
+                    <span
+                      className="material-symbols-outlined text-title-md text-primary"
+                      aria-hidden="true"
+                    >
+                      receipt_long
+                    </span>
+                    <span>Orders</span>
+                  </Link>
                   <button
                     type="button"
                     onClick={handleLogout}
-                    className={mobileActionBtnClass}
+                    className="inline-flex items-center gap-2.5 font-label text-label-lg text-on-danger-container py-2 px-3 rounded-lg bg-danger-container"
                   >
                     <span
                       className="material-symbols-outlined text-title-md"
@@ -318,7 +406,7 @@ export default function Navbar() {
               <Link
                 href="/menu"
                 onClick={closeDrawer}
-                className="text-center font-label text-label-lg bg-primary text-on-primary py-3 rounded"
+                className="mt-1 text-center font-label text-label-lg bg-primary text-on-primary py-3 rounded"
               >
                 Order Now
               </Link>
