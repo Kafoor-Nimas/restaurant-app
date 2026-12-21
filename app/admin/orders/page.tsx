@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useMemo } from "react";
+import { useState, useMemo, useEffect } from "react";
 import {
   AdminOrderRecord,
   AdminOrderStatus,
@@ -9,79 +9,52 @@ import OrderMetricsGrid from "@/components/admin/orders/OrderMetricsGrid";
 import OrdersFilterBar from "@/components/admin/orders/OrdersFilterBar";
 import OrdersTable from "@/components/admin/orders/OrdersTable";
 
-const INITIAL_SAMPLE_ORDERS: AdminOrderRecord[] = [
-  {
-    id: "001",
-    orderNumber: "#001",
-    customerName: "Kasun",
-    phone: "0771234567",
-    totalAmount: 50.5,
-    paymentMethod: "COD",
-    status: "Pending",
-    createdAt: "2026-12-14",
-  },
-  {
-    id: "002",
-    orderNumber: "#002",
-    customerName: "Nimali",
-    phone: "0714567890",
-    totalAmount: 31.5,
-    paymentMethod: "COD",
-    status: "Preparing",
-    createdAt: "2026-12-14",
-  },
-  {
-    id: "003",
-    orderNumber: "#003",
-    customerName: "Dilshan",
-    phone: "0768912345",
-    totalAmount: 42.0,
-    paymentMethod: "COD",
-    status: "Out for Delivery",
-    createdAt: "2026-12-14",
-  },
-  {
-    id: "004",
-    orderNumber: "#004",
-    customerName: "Tharushi",
-    phone: "0779876543",
-    totalAmount: 29.5,
-    paymentMethod: "COD",
-    status: "Confirmed",
-    createdAt: "2026-12-13",
-  },
-  {
-    id: "005",
-    orderNumber: "#005",
-    customerName: "Ruwan",
-    phone: "0723344556",
-    totalAmount: 64.0,
-    paymentMethod: "COD",
-    status: "Delivered",
-    createdAt: "2026-12-13",
-  },
-  {
-    id: "006",
-    orderNumber: "#006",
-    customerName: "Amaya",
-    phone: "0751122334",
-    totalAmount: 19.0,
-    paymentMethod: "COD",
-    status: "Cancelled",
-    createdAt: "2026-12-12",
-  },
-];
-
 export default function AdminOrdersPage() {
-  const [orders, setOrders] = useState<AdminOrderRecord[]>(
-    INITIAL_SAMPLE_ORDERS,
-  );
+  const [orders, setOrders] = useState<AdminOrderRecord[]>([]);
+  const [isLoading, setIsLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedStatus, setSelectedStatus] = useState<
     AdminOrderStatus | "All"
   >("All");
   const [selectedDate, setSelectedDate] = useState("");
   const [updatingOrderId, setUpdatingOrderId] = useState<string | null>(null);
+
+  useEffect(() => {
+    let isMounted = true;
+
+    async function fetchOrders() {
+      try {
+        setIsLoading(true);
+        setError(null);
+        const res = await fetch("/api/orders", { cache: "no-store" });
+        const data = await res.json();
+
+        if (!res.ok) {
+          throw new Error(data?.error || "Failed to load orders.");
+        }
+
+        if (isMounted && Array.isArray(data.orders)) {
+          setOrders(data.orders);
+        }
+      } catch (err) {
+        if (isMounted) {
+          setError(
+            err instanceof Error ? err.message : "Failed to load orders.",
+          );
+        }
+      } finally {
+        if (isMounted) {
+          setIsLoading(false);
+        }
+      }
+    }
+
+    fetchOrders();
+    return () => {
+      isMounted = false;
+    };
+  }, []);
 
   const filteredOrders = useMemo(() => {
     const query = searchQuery.trim().toLowerCase();
@@ -117,6 +90,7 @@ export default function AdminOrdersPage() {
   ) => {
     const previousOrders = orders;
     setUpdatingOrderId(orderId);
+    setError(null);
     setOrders((prev) =>
       prev.map((order) =>
         order.id === orderId ? { ...order, status: newStatus } : order,
@@ -124,15 +98,21 @@ export default function AdminOrdersPage() {
     );
 
     try {
-      // Connect to PATCH /api/orders/[id] once your orders API route is ready
-      // const res = await fetch(`/api/orders/${orderId}`, {
-      //   method: "PATCH",
-      //   headers: { "Content-Type": "application/json" },
-      //   body: JSON.stringify({ status: newStatus }),
-      // });
-      // if (!res.ok) throw new Error("Failed to update order status");
-    } catch {
+      const res = await fetch(`/api/orders/${orderId}`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ status: newStatus }),
+      });
+
+      if (!res.ok) {
+        const data = await res.json().catch(() => ({}));
+        throw new Error(data?.error || "Failed to update order status.");
+      }
+    } catch (err) {
       setOrders(previousOrders);
+      setError(
+        err instanceof Error ? err.message : "Failed to update order status.",
+      );
     } finally {
       setUpdatingOrderId(null);
     }
@@ -146,6 +126,22 @@ export default function AdminOrdersPage() {
 
   return (
     <>
+      {error && (
+        <div
+          role="alert"
+          className="rounded-lg bg-danger-container text-on-danger-container px-4 py-3 flex items-center justify-between gap-3"
+        >
+          <span className="font-body text-body-sm">{error}</span>
+          <button
+            type="button"
+            onClick={() => setError(null)}
+            className="font-label text-label-md underline"
+          >
+            Dismiss
+          </button>
+        </div>
+      )}
+
       <OrderMetricsGrid
         totalOrders={metrics.totalOrders}
         pendingOrders={metrics.pendingOrders}
@@ -163,12 +159,16 @@ export default function AdminOrdersPage() {
         onClearFilters={handleClearFilters}
       />
 
-      <OrdersTable
-        orders={filteredOrders}
-        updatingOrderId={updatingOrderId}
-        onStatusChange={handleStatusChange}
-        onClearFilters={handleClearFilters}
-      />
+      {isLoading ? (
+        <div className="h-64 rounded-xl bg-surface-card border border-outline-variant animate-pulse" />
+      ) : (
+        <OrdersTable
+          orders={filteredOrders}
+          updatingOrderId={updatingOrderId}
+          onStatusChange={handleStatusChange}
+          onClearFilters={handleClearFilters}
+        />
+      )}
     </>
   );
 }
