@@ -1,6 +1,10 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
-import { OrderConfirmationDetails } from "@/types/orderConfirmation";
+import { notFound } from "next/navigation";
+import mongoose from "mongoose";
+import connectDB from "@/lib/db";
+import Order from "@/models/Order";
+import { mapToConfirmation } from "@/lib/orderMappers";
 import OrderSuccessHeader from "@/components/order-confirmation/OrderSuccessHeader";
 import OrderReferenceCard from "@/components/order-confirmation/OrderReferenceCard";
 import OrderNextStepsNotice from "@/components/order-confirmation/OrderNextStepsNotice";
@@ -18,59 +22,23 @@ interface OrderConfirmationPageProps {
   params: Promise<{ id: string }>;
 }
 
-const SAMPLE_ORDER: OrderConfirmationDetails = {
-  id: "SAV-2026-001",
-  orderReference: "SAV-2026-001",
-  placedAt: "Dec 14, 2026 · 12:30 PM",
-  status: "Pending",
-  customer: {
-    name: "Kasun Perera",
-    phone: "0771234567",
-    email: "kasun@example.com",
-    deliveryAddress: "No. 25, Colombo Road, Sri Lanka",
-  },
-  paymentMethod: "Cash on Delivery",
-  subtotal: 47.5,
-  deliveryFee: 3.0,
-  grandTotal: 50.5,
-  items: [
-    {
-      id: "rice",
-      name: "Chicken Fried Rice",
-      price: 12.0,
-      quantity: 2,
-      image: "/herb-crusted-salmon.jpg",
-    },
-    {
-      id: "kottu",
-      name: "Chicken Kottu",
-      price: 14.5,
-      quantity: 1,
-      image: "/burrata-prosciutto-pizza.jpg",
-    },
-    {
-      id: "lime",
-      name: "Fresh Lime Juice",
-      price: 4.5,
-      quantity: 2,
-      image: "/blood-orange-spritz.jpg",
-    },
-  ],
-};
-
 async function OrderDynamicContent({
   params,
 }: {
   params: Promise<{ id: string }>;
 }) {
   const { id } = await params;
+  await connectDB();
 
-  // Replace with MongoDB Order.findById(id) lookup once Order model is connected
-  const order: OrderConfirmationDetails = {
-    ...SAMPLE_ORDER,
-    id: id || SAMPLE_ORDER.id,
-    orderReference: id || SAMPLE_ORDER.orderReference,
-  };
+  const doc = mongoose.Types.ObjectId.isValid(id)
+    ? await Order.findById(id).lean()
+    : await Order.findOne({ orderNumber: id }).lean();
+
+  if (!doc) {
+    notFound();
+  }
+
+  const order = mapToConfirmation(doc as never);
 
   return (
     <>
