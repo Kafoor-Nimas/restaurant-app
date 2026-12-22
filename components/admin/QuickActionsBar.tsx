@@ -17,7 +17,7 @@ export default function QuickActionsBar() {
           <span>Manage Products</span>
         </Link>
         <Link
-          href="/admin/products#add"
+          href="/admin/products/add"
           className="inline-flex items-center gap-2 px-5 py-2.5 rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-lg transition-colors"
         >
           <span className="material-symbols-outlined text-title-md" aria-hidden="true">

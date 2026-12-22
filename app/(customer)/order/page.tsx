@@ -13,7 +13,6 @@ import ReorderToast from "@/components/my-orders/ReorderToast.tsx";
 import OrderCard from "@/components/my-orders/OrderCard.tsx";
 import OrderFiltersBar from "@/components/my-orders/OrderFiltersBar.tsx";
 
-
 function isOrderActive(order: CustomerOrderRecord) {
   return order.status !== "Delivered" && order.status !== "Cancelled";
 }
@@ -89,8 +88,7 @@ export default function MyOrdersPage() {
 
     return orders
       .filter((order) => {
-        const matchesSearch =
-          !q || order.orderNumber.toLowerCase().includes(q);
+        const matchesSearch = !q || order.orderNumber.toLowerCase().includes(q);
 
         const matchesTab =
           activeTab === "All" ||
@@ -123,13 +121,15 @@ export default function MyOrdersPage() {
       }
     });
 
-    setToastMessage(`Items from Order #${order.orderNumber} added to your cart.`);
+    setToastMessage(
+      `Items from Order #${order.orderNumber} added to your cart.`,
+    );
     setTimeout(() => setToastMessage(null), 4000);
   };
 
   return (
     <div className="pt-10 lg:pt-14 pb-24 bg-surface text-on-surface">
-      <div className="max-w-[1400px] mx-auto px-6 flex flex-col gap-8">
+      <div className="max-w-[1500px] mx-auto px-6 flex flex-col gap-8">
         <MyOrdersHeader />
 
         {/* Guest Order Lookup Form */}
@@ -221,10 +221,7 @@ export default function MyOrdersPage() {
         )}
 
         {!loading && previousList.length > 0 && (
-          <section
-            aria-label="Previous Orders"
-            className="flex flex-col gap-4"
-          >
+          <section aria-label="Previous Orders" className="flex flex-col gap-4">
             <h2 className="font-headline text-headline-sm text-on-surface">
               Previous Orders
             </h2>

@@ -1,6 +1,7 @@
 "use client";
 
 import {
+  Suspense,
   useState,
   useMemo,
   createContext,
@@ -29,7 +30,7 @@ export function useAdminTopbar() {
   return useContext(AdminTopbarContext);
 }
 
-export default function AdminShell({ children }: { children: ReactNode }) {
+function AdminShellInner({ children }: { children: ReactNode }) {
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
   const [topbarOverride, setTopbarOverride] = useState<TopbarOverride>({});
   const pathname = usePathname();
@@ -74,7 +75,7 @@ export default function AdminShell({ children }: { children: ReactNode }) {
           />
           <main
             className={`flex-1 p-6 lg:p-8 flex flex-col gap-6 w-full mx-auto ${
-              isAddProduct  ? "max-w-[1280px]" : "max-w-[1450px]"
+              isAddProduct ? "max-w-[1280px]" : "max-w-[1450px]"
             }`}
           >
             {children}
@@ -82,5 +83,17 @@ export default function AdminShell({ children }: { children: ReactNode }) {
         </div>
       </div>
     </AdminTopbarContext.Provider>
+  );
+}
+
+export default function AdminShell({ children }: { children: ReactNode }) {
+  return (
+    <Suspense
+      fallback={
+        <div className="min-h-screen bg-surface-muted text-on-surface" />
+      }
+    >
+      <AdminShellInner>{children}</AdminShellInner>
+    </Suspense>
   );
 }
