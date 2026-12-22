@@ -219,7 +219,7 @@ export default function Navbar() {
                     )}
 
                     <Link
-                      href="/orders"
+                      href="/order"
                       role="menuitem"
                       onClick={() => setIsUserMenuOpen(false)}
                       className="flex items-center gap-3 px-4 py-2.5 font-label text-label-lg text-on-surface-card hover:bg-surface-muted hover:text-primary transition-colors"
@@ -368,7 +368,7 @@ export default function Navbar() {
                     </Link>
                   )}
                   <Link
-                    href="/orders"
+                    href="/order"
                     onClick={closeDrawer}
                     className="inline-flex items-center gap-2.5 font-label text-label-lg text-on-surface py-2 px-3 rounded-lg bg-surface-card border border-outline-variant"
                   >
