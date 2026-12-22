@@ -219,7 +219,7 @@ export default function Navbar() {
                     )}
 
                     <Link
-                      href={isAdmin ? "/admin/orders" : "/order-tracking"}
+                      href="/orders"
                       role="menuitem"
                       onClick={() => setIsUserMenuOpen(false)}
                       className="flex items-center gap-3 px-4 py-2.5 font-label text-label-lg text-on-surface-card hover:bg-surface-muted hover:text-primary transition-colors"
@@ -230,7 +230,7 @@ export default function Navbar() {
                       >
                         receipt_long
                       </span>
-                      <span>Orders</span>
+                      <span>My Orders</span>
                     </Link>
 
                     <div className="my-1.5 border-t border-outline-variant" />
@@ -368,7 +368,7 @@ export default function Navbar() {
                     </Link>
                   )}
                   <Link
-                    href={isAdmin ? "/admin/orders" : "/order-tracking"}
+                    href="/orders"
                     onClick={closeDrawer}
                     className="inline-flex items-center gap-2.5 font-label text-label-lg text-on-surface py-2 px-3 rounded-lg bg-surface-card border border-outline-variant"
                   >
@@ -378,7 +378,7 @@ export default function Navbar() {
                     >
                       receipt_long
                     </span>
-                    <span>Orders</span>
+                    <span>My Orders</span>
                   </Link>
                   <button
                     type="button"

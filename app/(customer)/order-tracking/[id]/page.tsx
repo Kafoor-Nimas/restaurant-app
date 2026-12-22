@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { connection } from "next/server";
 import mongoose from "mongoose";
 import connectDB from "@/lib/db";
 import Order from "@/models/Order";
@@ -24,6 +25,7 @@ async function OrderTrackingContent({
 }: {
   params: Promise<{ id: string }>;
 }) {
+  await connection();
   const { id } = await params;
   await connectDB();
 
