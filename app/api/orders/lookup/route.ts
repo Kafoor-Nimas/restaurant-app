@@ -3,12 +3,13 @@ import { NextResponse } from "next/server";
 import type { Types } from "mongoose";
 import connectDB from "@/lib/db";
 import Order from "@/models/Order";
-import type { CustomerOrderRecord, CustomerOrderStatus } from "@/types/myOrders";
+import type {
+  CustomerOrderRecord,
+  CustomerOrderStatus,
+} from "@/types/myOrders";
 
 interface LeanOrderItem {
-  _id?: Types.ObjectId | string;
-  productId?: Types.ObjectId | string;
-  id?: string;
+  productId: string;
   name: string;
   price: number;
   quantity: number;
@@ -17,13 +18,12 @@ interface LeanOrderItem {
 
 interface LeanOrder {
   _id: Types.ObjectId | string;
-  orderNumber?: string;
+  orderNumber: string;
   status: string;
-  paymentMethod?: string;
-  grandTotal?: number;
-  totalAmount?: number;
+  paymentMethod: string;
+  grandTotal: number;
   createdAt: Date | string;
-  items?: LeanOrderItem[];
+  items: LeanOrderItem[];
 }
 
 const STATUS_MESSAGES: Record<CustomerOrderStatus, string> = {
@@ -43,7 +43,8 @@ function mapToCustomerOrder(order: LeanOrder): CustomerOrderRecord {
 
   return {
     id: order._id.toString(),
-    orderNumber: order.orderNumber || order._id.toString().slice(-6).toUpperCase(),
+    orderNumber:
+      order.orderNumber || order._id.toString().slice(-6).toUpperCase(),
     placedAt: created.toLocaleDateString("en-US", {
       year: "numeric",
       month: "long",
@@ -52,11 +53,11 @@ function mapToCustomerOrder(order: LeanOrder): CustomerOrderRecord {
     createdAtIso: created.toISOString(),
     status,
     paymentMethod: order.paymentMethod || "Cash on Delivery",
-    grandTotal: order.grandTotal ?? order.totalAmount ?? 0,
+    grandTotal: order.grandTotal ?? 0,
     extraItemsCount: allItems.length > 2 ? allItems.length - 2 : undefined,
     statusMessage: STATUS_MESSAGES[status] ?? undefined,
     items: visibleItems.map((item, idx) => ({
-      id: (item.productId || item._id || item.id || `${order._id}-${idx}`).toString(),
+      id: item.productId || `${order._id}-${idx}`,
       name: item.name,
       price: item.price,
       quantity: item.quantity,
@@ -82,8 +83,8 @@ export async function POST(req: Request) {
     await connectDB();
 
     const orders = await Order.find({
-      "customer.email": email.trim().toLowerCase(),
-      ...(phone ? { "customer.phone": phone.trim() } : {}),
+      customerEmail: email.trim().toLowerCase(),
+      ...(phone ? { customerPhone: phone.trim() } : {}),
     })
       .sort({ createdAt: -1 })
       .lean<LeanOrder[]>();
