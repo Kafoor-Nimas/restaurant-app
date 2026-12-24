@@ -6,17 +6,17 @@ import Link from "next/link";
 
 const HERO_SLIDES = [
   {
-    src: "/hero2.jpg",
+    src: "/hero2.jpeg",
     alt: "Beautifully plated SAVORÉ signature restaurant dish",
     caption: "Signature Cuisine",
   },
   {
-    src: "/saffron-chicken-bowl.jpg",
+    src: "/saffron-chicken-bowl2.jpeg",
     alt: "Creamy gourmet pasta with fresh herbs",
     caption: "Chef's Special",
   },
   {
-    src: "/heritage-cheeseburger.jpg",
+    src: "/heritage-cheeseburger2.jpeg",
     alt: "Elegant restaurant dessert on a ceramic plate",
     caption: "Sweet Creations",
   },
