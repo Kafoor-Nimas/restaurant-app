@@ -48,8 +48,8 @@ export default function AdminSidebar({ isOpen, onClose }: AdminSidebarProps) {
 
   return (
     <>
-      {/* Desktop Persistent Sidebar */}
-      <aside className="hidden lg:flex lg:w-64 lg:shrink-0 min-h-screen bg-primary text-on-primary flex-col justify-between border-r border-primary-hover">
+      {/* Desktop Sticky Sidebar */}
+      <aside className="hidden lg:flex lg:w-64 lg:shrink-0 sticky top-0 h-screen bg-primary text-on-primary flex-col justify-between border-r border-primary-hover overflow-y-auto">
         <div className="p-6 flex flex-col gap-8">
           <Link
             href="/admin"
@@ -133,7 +133,7 @@ export default function AdminSidebar({ isOpen, onClose }: AdminSidebarProps) {
           aria-label="Admin Navigation"
         >
           <div onClick={onClose} className="fixed inset-0 bg-on-surface/40" />
-          <aside className="relative w-64 max-w-full min-h-screen bg-primary text-on-primary p-6 flex flex-col justify-between shadow-xl">
+          <aside className="relative w-64 max-w-full h-full overflow-y-auto bg-primary text-on-primary p-6 flex flex-col justify-between shadow-xl">
             <div className="flex flex-col gap-8">
               <div className="flex items-center justify-between">
                 <span className="font-display text-title-lg text-on-primary">
