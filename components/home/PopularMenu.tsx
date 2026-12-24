@@ -27,7 +27,7 @@ export default function PopularMenu({
           </p>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch">
+        <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch">
           {dishes.map((dish) => (
             <article
               key={dish.id}
@@ -63,9 +63,10 @@ export default function PopularMenu({
                   </h3>
                 </header>
 
-                <p className="font-body text-body-sm text-on-surface-muted flex-1">
-                  {dish.shortDescription}
-                </p>
+                <p className="font-body text-body-sm text-on-surface-muted flex-1 line-clamp-3 sm:line-clamp-none">
+  {dish.shortDescription}
+</p>
+
 
                 <footer className="pt-2">
                   <button

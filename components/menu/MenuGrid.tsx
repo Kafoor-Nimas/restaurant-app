@@ -61,7 +61,7 @@ export default function MenuGrid({
     <section className="bg-surface py-12 lg:py-16">
       <div className="max-w-[1600px] mx-auto px-6">
         {dishes.length > 0 ? (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch">
+          <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch">
             {dishes.map((dish) => {
               const qty = getQty(dish.id);
               const isAdded = Boolean(addedIds[dish.id]);
