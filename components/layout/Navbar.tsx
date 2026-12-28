@@ -87,10 +87,10 @@ export default function Navbar() {
   const isCartActive = pathname === "/cart";
 
   const desktopActionBtnClass =
-    "inline-flex items-center justify-center gap-1.5 font-label text-label-lg text-primary border border-primary rounded px-4 py-2 hover:bg-primary hover:text-on-primary transition-colors duration-state-change";
+    "inline-flex items-center justify-center gap-1.5 h-11 font-label text-label-lg text-primary border border-outline-variant rounded-full px-5 hover:border-primary hover:bg-primary-container/40 transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2";
 
   const mobileActionBtnClass =
-    "inline-flex items-center justify-center gap-1.5 font-label text-label-lg text-primary py-2.5 rounded border border-primary bg-surface-card hover:bg-primary hover:text-on-primary transition-colors duration-state-change";
+    "inline-flex items-center justify-center gap-1.5 h-11 font-label text-label-lg text-primary rounded-full border border-outline-variant bg-surface-card hover:border-primary hover:bg-primary-container/40 transition-colors duration-state-change";
 
   return (
     <>
@@ -143,8 +143,8 @@ export default function Navbar() {
               aria-current={isCartActive ? "page" : undefined}
               className={
                 isCartActive
-                  ? "relative inline-flex items-center justify-center w-11 h-11 rounded bg-primary text-on-primary border border-primary transition-colors duration-state-change"
-                  : "relative inline-flex items-center justify-center w-11 h-11 rounded bg-surface-card border border-primary text-primary hover:bg-primary hover:text-on-primary transition-colors duration-state-change"
+                  ? "relative inline-flex items-center justify-center w-11 h-11 rounded-full bg-primary text-on-primary border border-primary transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+                  : "relative inline-flex items-center justify-center w-11 h-11 rounded-full bg-surface-card border border-outline-variant text-primary hover:border-primary hover:bg-primary-container/40 transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
               }
             >
               <span
@@ -154,17 +154,10 @@ export default function Navbar() {
                 shopping_cart
               </span>
               {totalItems > 0 && (
-                <span className="absolute -top-1.5 -right-1.5 min-w-[20px] h-5 px-1 rounded-full bg-accent text-on-accent font-label text-label-sm flex items-center justify-center tabular-nums">
+                <span className="absolute -top-1 -right-1 min-w-[20px] h-5 px-1 rounded-full bg-accent text-on-accent font-label text-label-sm flex items-center justify-center tabular-nums">
                   {totalItems}
                 </span>
               )}
-            </Link>
-
-            <Link
-              href="/menu"
-              className="inline-flex items-center justify-center px-6 py-3 rounded bg-primary text-on-primary hover:bg-primary-hover transition-colors duration-state-change ease-state-change"
-            >
-              <span className="font-label text-label-lg">Order Now</span>
             </Link>
 
             {/* Auth Control (User Dropdown when logged in, Login button when logged out) */}
@@ -176,7 +169,7 @@ export default function Navbar() {
                   aria-expanded={isUserMenuOpen}
                   aria-haspopup="menu"
                   onClick={() => setIsUserMenuOpen((prev) => !prev)}
-                  className="inline-flex items-center justify-center gap-1 h-11 pl-2 pr-2.5 rounded-full bg-surface-card border border-outline-variant text-primary hover:border-primary hover:bg-primary-container/40 transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                  className="inline-flex items-center justify-center gap-1 h-11 pl-2 pr-2.5 rounded-full bg-surface-card border border-outline-variant text-primary hover:border-primary hover:bg-primary-container/40 transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
                 >
                   <span className="w-7 h-7 rounded-full bg-primary-container/60 text-primary flex items-center justify-center">
                     <span
@@ -257,6 +250,21 @@ export default function Navbar() {
                 Login
               </Link>
             )}
+
+            <Link
+              href="/menu"
+              className="group inline-flex items-center justify-center gap-2 h-11 px-6 rounded-full bg-primary text-on-primary shadow-sm hover:bg-primary-hover hover:shadow-md active:scale-[0.98] whitespace-nowrap transition-all duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+            >
+              <span className="font-label text-label-lg font-medium tracking-wide">
+                Order Now
+              </span>
+              <span
+                className="material-symbols-outlined text-[18px] transition-transform duration-state-change ease-state-change group-hover:translate-x-0.5"
+                aria-hidden="true"
+              >
+                arrow_forward
+              </span>
+            </Link>
           </div>
 
           {/* Mobile Actions (Cart + Hamburger) */}
@@ -267,8 +275,8 @@ export default function Navbar() {
               aria-current={isCartActive ? "page" : undefined}
               className={
                 isCartActive
-                  ? "relative inline-flex items-center justify-center w-11 h-11 rounded bg-primary text-on-primary border border-primary"
-                  : "relative inline-flex items-center justify-center w-11 h-11 rounded bg-surface-card border border-primary text-primary"
+                  ? "relative inline-flex items-center justify-center w-11 h-11 rounded-full bg-primary text-on-primary border border-primary"
+                  : "relative inline-flex items-center justify-center w-11 h-11 rounded-full bg-surface-card border border-outline-variant text-primary"
               }
             >
               <span
@@ -278,7 +286,7 @@ export default function Navbar() {
                 shopping_cart
               </span>
               {totalItems > 0 && (
-                <span className="absolute -top-1.5 -right-1.5 min-w-[20px] h-5 px-1 rounded-full bg-accent text-on-accent font-label text-label-sm flex items-center justify-center tabular-nums">
+                <span className="absolute -top-1 -right-1 min-w-[20px] h-5 px-1 rounded-full bg-accent text-on-accent font-label text-label-sm flex items-center justify-center tabular-nums">
                   {totalItems}
                 </span>
               )}
@@ -289,7 +297,7 @@ export default function Navbar() {
               onClick={() => setIsDrawerOpen(true)}
               aria-label="Open navigation menu"
               aria-expanded={isDrawerOpen}
-              className="inline-flex items-center justify-center w-11 h-11 rounded bg-surface-card border border-outline-variant text-on-surface"
+              className="inline-flex items-center justify-center w-11 h-11 rounded-full bg-surface-card border border-outline-variant text-on-surface"
             >
               <span
                 className="material-symbols-outlined text-headline-sm"
@@ -323,7 +331,7 @@ export default function Navbar() {
                 type="button"
                 onClick={closeDrawer}
                 aria-label="Close navigation menu"
-                className="inline-flex items-center justify-center w-11 h-11 rounded bg-surface-card border border-outline-variant text-on-surface"
+                className="inline-flex items-center justify-center w-11 h-11 rounded-full bg-surface-card border border-outline-variant text-on-surface"
               >
                 <span className="material-symbols-outlined" aria-hidden="true">
                   close
@@ -406,9 +414,15 @@ export default function Navbar() {
               <Link
                 href="/menu"
                 onClick={closeDrawer}
-                className="mt-1 text-center font-label text-label-lg bg-primary text-on-primary py-3 rounded"
+                className="group mt-1 inline-flex items-center justify-center gap-2 h-12 rounded-full bg-primary text-on-primary shadow-sm hover:bg-primary-hover active:scale-[0.98] font-label text-label-lg font-medium tracking-wide transition-all duration-state-change"
               >
-                Order Now
+                <span>Order Now</span>
+                <span
+                  className="material-symbols-outlined text-[18px] transition-transform duration-state-change group-hover:translate-x-0.5"
+                  aria-hidden="true"
+                >
+                  arrow_forward
+                </span>
               </Link>
             </div>
           </div>
