@@ -31,6 +31,7 @@ export default function AdminOrderDetailsClient({
   const [isConfirmOpen, setIsConfirmOpen] = useState(false);
   const [isSaving, setIsSaving] = useState(false);
   const [showFeedback, setShowFeedback] = useState(false);
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
   useEffect(() => {
     if (!topbarContext) return;
@@ -68,35 +69,35 @@ export default function AdminOrderDetailsClient({
 
   const handleConfirmUpdate = async () => {
     setIsSaving(true);
-    try {
-      // Connect to PATCH /api/orders/[id] once your orders API route is ready
-      // const res = await fetch(`/api/orders/${order.id}`, {
-      //   method: "PATCH",
-      //   headers: { "Content-Type": "application/json" },
-      //   body: JSON.stringify({ status: selectedStatus }),
-      // });
-      // if (!res.ok) throw new Error("Failed to update status");
+    setErrorMessage(null);
 
-      setOrder((prev) => ({
-        ...prev,
-        status: selectedStatus,
-        paymentStatus:
-          selectedStatus === "Delivered" ? "Paid" : prev.paymentStatus,
-        history: [
-          {
-            id: `hist-${Date.now()}`,
-            status: selectedStatus,
-            timestamp: "Just now",
-            actor: "Nimas Kafoor",
-            note: "Customer notified by email.",
-            icon: "check",
-          },
-          ...prev.history,
-        ],
-      }));
+    try {
+      const res = await fetch(`/api/orders/${order.id}`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ status: selectedStatus }),
+      });
+
+      const data = await res.json();
+
+      if (!res.ok) {
+        throw new Error(data.error || "Failed to update order status");
+      }
+
+      if (data.order) {
+        setOrder(data.order);
+      }
 
       setIsConfirmOpen(false);
       setShowFeedback(true);
+    } catch (error) {
+      console.error("Order status update error:", error);
+      setErrorMessage(
+        error instanceof Error
+          ? error.message
+          : "Failed to update order status",
+      );
+      setIsConfirmOpen(false);
     } finally {
       setIsSaving(false);
     }
@@ -104,6 +105,19 @@ export default function AdminOrderDetailsClient({
 
   return (
     <>
+      {errorMessage && (
+        <div className="p-4 rounded-lg bg-danger-container text-on-danger-container font-label text-label-md flex items-center justify-between">
+          <span>{errorMessage}</span>
+          <button
+            type="button"
+            onClick={() => setErrorMessage(null)}
+            className="underline cursor-pointer"
+          >
+            Dismiss
+          </button>
+        </div>
+      )}
+
       {showFeedback && (
         <StatusFeedbackBanner
           customerEmail={order.customer.email}
