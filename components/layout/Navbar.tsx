@@ -211,7 +211,7 @@ export default function Navbar() {
                       </Link>
                     )}
 
-                    <Link
+                    {/* <Link
                       href="/order"
                       role="menuitem"
                       onClick={() => setIsUserMenuOpen(false)}
@@ -224,7 +224,7 @@ export default function Navbar() {
                         receipt_long
                       </span>
                       <span>My Orders</span>
-                    </Link>
+                    </Link> */}
 
                     <div className="my-1.5 border-t border-outline-variant" />
 
