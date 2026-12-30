@@ -10,19 +10,19 @@ A full-stack restaurant web application, guest ordering system, and live menu ma
 
 ### Public Home
 
-![SAVORÉ Public Home](./docs/screenshots/home.png)
+![SAVORÉ Public Home](./docs/screenshots/home2.png)
 
 ### Public Menu
 
-![SAVORÉ Public Menu](./docs/screenshots/menu.png)
+![SAVORÉ Public Menu](./docs/screenshots/menu2.png)
 
 ### Admin Dashboard
 
-![Admin Products Dashboard](./docs/screenshots/dashboard.png)
+![Admin Products Dashboard](./docs/screenshots/dashboard2.png)
 
 ### Admin Categories
 
-![Admin Categories](./docs/screenshots/admin-categories.png)
+![Admin Categories](./docs/screenshots/admin-categories2.png)
 
 ---
 
