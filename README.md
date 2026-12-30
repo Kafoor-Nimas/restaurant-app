@@ -31,7 +31,6 @@ A full-stack restaurant web application, guest ordering system, and live menu ma
 - **Public Menu Experience:** Browse dishes by category, view dish details, availability status, and featured highlights.
 - **Shopping Cart & Guest Checkout (`/cart`, `/checkout`):** Persistent cart state with Cash on Delivery (COD) guest checkout—no account required.
 - **Order Confirmation & Live Tracking (`/order/[id]`, `/order-tracking/[id]`):** Real-time 5-step order progress tracker (`Pending` → `Confirmed` → `Preparing` → `Out for Delivery` → `Delivered`).
-- **Customer Order History (`/orders`):** Look up past and active orders by email (and optional phone), filter by status, sort by date, and reorder items directly into the cart.
 - **Admin Dashboard (`/admin`):** Protected admin panel to create, edit, and manage menu items, categories, and customer orders in real time (`/admin/orders`, `/admin/orders/[id]`).
 - **Email Notifications:** Automated order confirmation, admin alerts, and order status update emails powered by **Nodemailer**.
 - **Cloudinary Image Management:** Direct image uploads with preview and replacement support when adding or updating dishes.
